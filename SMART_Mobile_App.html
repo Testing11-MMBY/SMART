@@ -1,0 +1,1292 @@
+<!DOCTYPE html>
+<html lang="hi-IN">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>SMART – Government of Rajasthan | smart.rajasthan.gov.in</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;600;700&family=DM+Serif+Display&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --navy:       #003087;
+  --navy-dk:    #00205C;
+  --navy-lt:    #0047AB;
+  --saffron:    #FF6B00;
+  --gold:       #FFB300;
+  --gold-lt:    #FFF3CD;
+  --green:      #1B7E3E;
+  --green-lt:   #E6F4EC;
+  --red:        #C62828;
+  --red-lt:     #FFEBEE;
+  --bg:         #F4F6FB;
+  --white:      #FFFFFF;
+  --border:     #D8DEE9;
+  --text:       #1A1E2E;
+  --muted:      #5C6480;
+  --shadow:     0 2px 12px rgba(0,48,135,.10);
+  --rajsso:     #1565C0;
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+body{
+  background:linear-gradient(135deg,#00205C 0%,#003087 50%,#001A4D 100%);
+  min-height:100vh;display:flex;flex-direction:column;
+  align-items:center;justify-content:flex-start;
+  padding:20px 12px 40px;font-family:'Noto Sans',sans-serif;
+}
+.outer-label{color:rgba(255,255,255,.35);font-size:10px;letter-spacing:2px;text-transform:uppercase;margin-bottom:14px;text-align:center;}
+.phone{
+  width:393px;max-width:100%;border-radius:50px;overflow:hidden;
+  display:flex;flex-direction:column;background:var(--bg);height:852px;
+  box-shadow:0 0 0 1px rgba(255,255,255,.12),0 0 0 2px rgba(0,0,0,.4),0 40px 100px rgba(0,0,0,.65),inset 0 0 0 1px rgba(255,255,255,.06);
+}
+/* STATUS BAR */
+.status-bar{
+  background:linear-gradient(90deg,var(--navy-dk),var(--navy));
+  border-bottom:3px solid var(--saffron);
+  height:44px;display:flex;align-items:center;justify-content:space-between;
+  padding:0 14px;flex-shrink:0;
+}
+.sb-logo{width:26px;height:26px;border-radius:5px;object-fit:cover;}
+.sb-gov{line-height:1.2;margin-left:7px;}
+.sb-gov-hi{color:rgba(255,255,255,.5);font-size:8px;font-family:'Noto Sans Devanagari',sans-serif;}
+.sb-gov-en{color:var(--gold);font-size:9px;font-weight:700;}
+.sb-right{color:rgba(255,255,255,.45);font-size:9px;text-align:right;line-height:1.5;}
+/* SCREENS */
+.screen{flex:1;overflow-y:auto;overflow-x:hidden;display:none;}
+.screen.active{display:flex;flex-direction:column;}
+.screen::-webkit-scrollbar{display:none;}
+/* TOP BAR */
+.top-bar{
+  background:linear-gradient(90deg,var(--navy-dk),var(--navy));
+  border-bottom:2.5px solid var(--saffron);
+  padding:11px 14px;display:flex;align-items:center;gap:10px;flex-shrink:0;
+}
+.top-bar.dept-mode{background:linear-gradient(90deg,#4A148C,#6A1B9A);border-bottom-color:#CE93D8;}
+.back-btn{background:rgba(255,255,255,.12);border:none;border-radius:8px;width:32px;height:32px;display:flex;align-items:center;justify-content:center;color:white;font-size:16px;cursor:pointer;flex-shrink:0;transition:background .2s;}
+.back-btn:hover{background:rgba(255,255,255,.22);}
+.tb-titles{flex:1;}
+.tb-title{color:white;font-size:14px;font-weight:700;}
+.tb-sub{color:rgba(255,255,255,.5);font-size:9px;margin-top:1px;}
+.tb-badge{background:var(--saffron);color:white;width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;}
+/* BOTTOM NAV */
+.bottom-nav{background:var(--white);border-top:1px solid var(--border);display:flex;padding:8px 0 14px;flex-shrink:0;}
+.nav-item{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;padding:4px 0;transition:all .18s;}
+.nav-ico{font-size:18px;transition:transform .2s;}
+.nav-lab{font-size:8.5px;font-weight:700;color:var(--muted);letter-spacing:.2px;}
+.nav-item.active .nav-lab{color:var(--navy);}
+.nav-item.active .nav-ico{transform:translateY(-2px);}
+/* UTILS */
+.pad{padding:14px;}
+.gap{display:flex;flex-direction:column;gap:12px;}
+.section-hd{font-size:11px;font-weight:800;color:var(--text);text-transform:uppercase;letter-spacing:.8px;margin-bottom:10px;padding-bottom:5px;border-bottom:2px solid var(--saffron);display:inline-block;}
+.info-box{background:#EEF2FF;border-left:3px solid var(--navy);border-radius:8px;padding:9px 12px;font-size:11px;color:var(--navy);line-height:1.6;}
+.warn-box{background:var(--red-lt);border-left:3px solid var(--red);border-radius:8px;padding:9px 12px;font-size:11px;color:var(--red);line-height:1.6;}
+.badge{display:inline-flex;align-items:center;padding:2px 8px;border-radius:20px;font-size:9px;font-weight:800;}
+.badge-active{background:var(--green-lt);color:var(--green);}
+.badge-pending{background:#FFF3E0;color:#E65100;}
+.badge-high{background:var(--red-lt);color:var(--red);}
+.badge-medium{background:#FFF3E0;color:#E65100;}
+.badge-low{background:var(--green-lt);color:var(--green);}
+.card{background:var(--white);border-radius:12px;border:1px solid var(--border);box-shadow:var(--shadow);overflow:hidden;}
+.btn{width:100%;padding:13px;border:none;border-radius:10px;font-size:13px;font-weight:700;font-family:'Noto Sans',sans-serif;cursor:pointer;transition:all .18s;}
+.btn-navy{background:var(--navy);color:white;}
+.btn-navy:hover{background:var(--navy-dk);transform:translateY(-1px);}
+.btn-saffron{background:var(--saffron);color:white;}
+.btn-rajsso{background:var(--rajsso);color:white;}
+.btn-rajsso:hover{background:#0D47A1;transform:translateY(-1px);}
+.btn-sm{padding:7px 13px;border-radius:8px;font-size:10px;font-weight:700;font-family:'Noto Sans',sans-serif;cursor:pointer;border:none;transition:all .15s;}
+.btn-sm-navy{background:var(--navy);color:white;}
+.btn-sm-outline{background:transparent;border:1.5px solid var(--navy);color:var(--navy);}
+.btn-sm-purple{background:#4A148C;color:white;}
+.btn-sm-green{background:var(--green);color:white;}
+.btn-sm-green:hover{background:#155f30;}
+.divider{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:11px;}
+.divider::before,.divider::after{content:'';flex:1;height:1px;background:var(--border);}
+.form-label{font-size:10px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.8px;margin-bottom:5px;}
+.form-label-hi{font-family:'Noto Sans Devanagari',sans-serif;font-size:9px;color:var(--muted);margin-top:-3px;margin-bottom:5px;}
+.input{width:100%;padding:12px 13px;border:1.5px solid var(--border);border-radius:10px;font-size:13px;font-family:'Noto Sans',sans-serif;background:var(--white);color:var(--text);outline:none;transition:border .2s,box-shadow .2s;}
+.input:focus{border-color:var(--navy);box-shadow:0 0 0 3px rgba(0,48,135,.08);}
+textarea.input{min-height:85px;resize:none;}
+.match-row{display:flex;align-items:center;margin-top:8px;}
+.match-label-left{font-size:10px;color:var(--muted);white-space:nowrap;}
+.match-track{flex:1;height:5px;background:var(--border);border-radius:3px;overflow:hidden;margin:0 10px;}
+.match-fill{height:100%;background:linear-gradient(90deg,var(--navy),var(--saffron));border-radius:3px;}
+.match-pct{font-size:11px;font-weight:800;color:var(--navy);}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+@keyframes barLoad{from{width:0%}to{width:100%}}
+@keyframes emblemPulse{0%,100%{box-shadow:0 8px 32px rgba(0,0,0,.3);}50%{box-shadow:0 12px 48px rgba(0,0,0,.4);}}
+.fade-in{animation:fadeIn .28s ease-out;}
+
+/* ── SPLASH ── */
+#screen-splash{
+  background:linear-gradient(170deg,#00205C 0%,#003087 55%,#0047AB 100%);
+  align-items:center;justify-content:center;gap:14px;position:relative;overflow:hidden;
+}
+#screen-splash::before{content:'';position:absolute;top:-80px;right:-80px;width:320px;height:320px;border-radius:50%;background:radial-gradient(circle,rgba(255,179,0,.12) 0%,transparent 70%);}
+#screen-splash::after{content:'';position:absolute;bottom:-80px;left:-80px;width:280px;height:280px;border-radius:50%;background:radial-gradient(circle,rgba(255,107,0,.1) 0%,transparent 70%);}
+.splash-logo{width:120px;height:120px;object-fit:contain;z-index:1;animation:emblemPulse 3s ease-in-out infinite;filter:drop-shadow(0 8px 24px rgba(0,0,0,.4));}
+.splash-gov-row{color:rgba(255,255,255,.55);font-size:9px;letter-spacing:2.5px;text-transform:uppercase;z-index:1;font-family:'Noto Sans Devanagari',sans-serif;text-align:center;}
+.splash-tagline{color:rgba(255,255,255,.6);font-size:11px;text-align:center;max-width:240px;line-height:1.7;z-index:1;}
+.splash-url{color:var(--gold);font-size:10px;z-index:1;font-weight:700;letter-spacing:.5px;}
+.splash-bar{width:200px;height:2px;background:rgba(255,255,255,.15);border-radius:1px;overflow:hidden;z-index:1;margin-top:10px;}
+.splash-bar-fill{height:100%;background:var(--gold);animation:barLoad 2.8s ease-out forwards;}
+.splash-powered{color:rgba(255,255,255,.3);font-size:9px;z-index:1;}
+
+/* ── LOGIN ── */
+.login-hero{background:linear-gradient(160deg,var(--navy-dk) 0%,var(--navy) 100%);border-bottom:3px solid var(--saffron);padding:22px 18px 20px;flex-shrink:0;}
+.login-logo-row{display:flex;align-items:center;gap:14px;margin-bottom:10px;}
+.login-logo-img{width:60px;height:60px;object-fit:contain;flex-shrink:0;filter:drop-shadow(0 4px 12px rgba(0,0,0,.3));}
+.login-title{color:white;font-size:22px;font-weight:800;line-height:1.1;}
+.login-subtitle{color:rgba(255,255,255,.55);font-size:10px;margin-top:1px;font-family:'Noto Sans Devanagari',sans-serif;}
+.login-url{display:inline-flex;align-items:center;gap:4px;background:rgba(255,179,0,.15);border:1px solid rgba(255,179,0,.3);border-radius:5px;padding:3px 8px;color:var(--gold);font-size:9px;font-weight:700;margin-top:8px;letter-spacing:.5px;}
+.login-body{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:12px;}
+.login-body::-webkit-scrollbar{display:none;}
+.btn-rajsso-full{
+  width:100%;padding:13px;border:none;border-radius:10px;
+  font-size:13px;font-weight:700;font-family:'Noto Sans',sans-serif;
+  cursor:pointer;transition:all .18s;
+  background:linear-gradient(135deg,#1565C0,#0D47A1);
+  color:white;display:flex;align-items:center;justify-content:center;gap:10px;
+  box-shadow:0 3px 12px rgba(21,101,192,.35);
+}
+.btn-rajsso-full:hover{transform:translateY(-1px);box-shadow:0 5px 18px rgba(21,101,192,.45);}
+.sso-badge{background:rgba(255,255,255,.2);border-radius:5px;padding:2px 7px;font-size:10px;font-weight:800;letter-spacing:.5px;}
+
+/* ── OTP ── */
+.otp-wrap{display:flex;gap:8px;justify-content:center;margin:16px 0;}
+.otp-box{width:48px;height:56px;border:2px solid var(--border);border-radius:10px;text-align:center;font-size:22px;font-weight:800;color:var(--navy);outline:none;background:var(--white);transition:border .2s;font-family:'Noto Sans',sans-serif;}
+.otp-box:focus{border-color:var(--navy);box-shadow:0 0 0 3px rgba(0,48,135,.08);}
+
+/* ── HOME ── */
+.home-hero{background:linear-gradient(160deg,var(--navy-dk) 0%,var(--navy) 70%,var(--navy-lt) 100%);padding:14px 14px 18px;position:relative;overflow:hidden;flex-shrink:0;}
+.home-hero::after{content:'';position:absolute;right:-30px;top:-30px;width:160px;height:160px;border-radius:50%;background:radial-gradient(circle,rgba(255,179,0,.1) 0%,transparent 70%);}
+.hero-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:12px;}
+.hero-greet{color:rgba(255,255,255,.5);font-size:11px;font-family:'Noto Sans Devanagari',sans-serif;}
+.hero-name{color:white;font-size:18px;font-weight:800;margin-top:2px;}
+.hero-jaid{display:inline-flex;align-items:center;gap:4px;background:rgba(255,179,0,.15);border:1px solid rgba(255,179,0,.3);border-radius:5px;padding:2px 7px;color:var(--gold);font-size:9px;font-weight:700;letter-spacing:.4px;margin-top:4px;}
+.notif-btn{width:36px;height:36px;background:rgba(255,255,255,.1);border-radius:10px;border:1px solid rgba(255,255,255,.15);display:flex;align-items:center;justify-content:center;font-size:16px;cursor:pointer;position:relative;transition:background .2s;}
+.notif-dot{position:absolute;top:5px;right:5px;width:8px;height:8px;background:var(--saffron);border-radius:50%;border:1.5px solid var(--navy-dk);}
+.stats-strip{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;}
+.stat-pill{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:10px 8px;text-align:center;}
+.stat-val{color:white;font-size:20px;font-weight:800;line-height:1;}
+.stat-lab{color:rgba(255,255,255,.5);font-size:9px;margin-top:3px;line-height:1.3;}
+.dbt-banner{background:linear-gradient(110deg,var(--saffron) 0%,#FF8C00 60%,var(--gold) 100%);border-radius:12px;padding:14px 14px;display:flex;align-items:center;gap:12px;cursor:pointer;transition:transform .2s;box-shadow:0 4px 16px rgba(255,107,0,.35);}
+.dbt-banner:hover{transform:translateY(-2px);}
+.dbt-ico{font-size:30px;filter:drop-shadow(0 2px 4px rgba(0,0,0,.2));}
+.dbt-label{color:rgba(255,255,255,.8);font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;}
+.dbt-amount{color:white;font-size:22px;font-weight:800;line-height:1.1;}
+.dbt-sub{color:rgba(255,255,255,.7);font-size:10px;}
+.feature-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.feature-tile{background:var(--white);border-radius:12px;border:1px solid var(--border);padding:13px 11px;display:flex;flex-direction:column;align-items:flex-start;gap:7px;cursor:pointer;transition:all .2s;box-shadow:0 1px 6px rgba(0,48,135,.06);position:relative;overflow:hidden;}
+.feature-tile::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--navy),var(--saffron));opacity:0;transition:opacity .2s;}
+.feature-tile:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(0,48,135,.14);}
+.feature-tile:hover::before{opacity:1;}
+.tile-ico{font-size:24px;}
+.tile-en{font-size:12px;font-weight:700;color:var(--text);line-height:1.3;}
+.tile-hi{font-family:'Noto Sans Devanagari',sans-serif;font-size:9px;color:var(--muted);margin-top:1px;}
+.tile-arrow{position:absolute;bottom:10px;right:11px;color:var(--navy);font-size:12px;opacity:.35;}
+.dept-tile{background:linear-gradient(110deg,#4A148C,#6A1B9A);border-radius:12px;padding:13px;display:flex;align-items:center;gap:12px;cursor:pointer;transition:all .2s;box-shadow:0 4px 14px rgba(74,20,140,.3);border-bottom:2px solid #CE93D8;}
+.dept-tile:hover{transform:translateY(-2px);}
+
+/* ── SCHEMES ── */
+.scheme-card{background:var(--white);border-radius:12px;border:1px solid var(--border);margin-bottom:10px;overflow:hidden;box-shadow:0 1px 6px rgba(0,48,135,.07);cursor:pointer;transition:all .2s;}
+.scheme-card:hover{transform:translateY(-1px);box-shadow:0 4px 16px rgba(0,48,135,.12);}
+.scheme-meta{display:flex;justify-content:space-between;align-items:flex-start;padding:12px 14px 10px;}
+.scheme-name{font-size:13px;font-weight:700;color:var(--text);max-width:185px;line-height:1.4;}
+.scheme-name-hi{font-family:'Noto Sans Devanagari',sans-serif;font-size:10px;color:var(--muted);margin-top:2px;}
+.scheme-dept{font-size:10px;color:var(--muted);margin-top:3px;}
+.scheme-amount{font-size:15px;font-weight:800;color:var(--navy);text-align:right;white-space:nowrap;}
+.scheme-footer{border-top:1px solid var(--border);background:#FAFBFD;padding:9px 14px;display:flex;justify-content:space-between;align-items:center;}
+
+/* ── DBT ── */
+.ledger-hero{background:linear-gradient(135deg,var(--navy-dk),var(--navy));border-bottom:2px solid var(--saffron);padding:16px 14px;flex-shrink:0;}
+.ledger-lab{color:rgba(255,255,255,.55);font-size:11px;margin-bottom:4px;}
+.ledger-amt{color:white;font-size:28px;font-weight:800;line-height:1;}
+.ledger-sub{color:var(--gold);font-size:10px;font-weight:700;margin-top:4px;}
+.dbt-row{display:flex;align-items:center;gap:12px;padding:11px 14px;border-bottom:1px solid var(--border);}
+.dbt-row:last-child{border-bottom:none;}
+.dbt-row-ico{width:36px;height:36px;background:#EEF2FF;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0;}
+.dbt-row-det{flex:1;}
+.dbt-row-name{font-size:12px;font-weight:700;color:var(--text);}
+.dbt-row-meta{font-size:10px;color:var(--muted);margin-top:2px;}
+.dbt-row-right{text-align:right;}
+.dbt-row-amt{font-size:14px;font-weight:800;color:var(--green);}
+
+/* ── DOCS ── */
+.doc-row{display:flex;align-items:center;gap:12px;padding:12px 14px;border-bottom:1px solid var(--border);cursor:pointer;transition:background .15s;}
+.doc-row:hover{background:#F7F9FF;}
+.doc-row:last-child{border-bottom:none;}
+.doc-ico{width:42px;height:42px;background:var(--gold-lt);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;border:1px solid rgba(255,179,0,.3);}
+.doc-info{flex:1;}
+.doc-name{font-size:13px;font-weight:700;color:var(--text);}
+.doc-name-hi{font-family:'Noto Sans Devanagari',sans-serif;font-size:10px;color:var(--muted);margin-top:2px;}
+.doc-meta{font-size:10px;color:var(--muted);margin-top:3px;}
+.doc-dl{width:32px;height:32px;background:var(--navy);border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:14px;color:white;}
+
+/* ── LEDGER ── */
+.year-tabs{display:flex;gap:8px;padding:10px 14px;background:var(--white);border-bottom:1px solid var(--border);flex-shrink:0;}
+.year-tab{padding:6px 18px;border-radius:20px;font-size:12px;font-weight:700;cursor:pointer;transition:all .2s;background:var(--bg);border:1.5px solid var(--border);color:var(--muted);}
+.year-tab.on{background:var(--navy);color:white;border-color:var(--navy);}
+.month-row{display:flex;align-items:center;padding:10px 14px;border-bottom:1px solid var(--border);background:var(--white);}
+.month-row:last-child{border-bottom:none;}
+.month-name{width:34px;font-size:11px;font-weight:700;color:var(--muted);}
+.month-track{flex:1;height:8px;background:var(--bg);border-radius:4px;overflow:hidden;margin:0 10px;}
+.month-fill{height:100%;background:linear-gradient(90deg,var(--navy),var(--saffron));border-radius:4px;}
+.month-amt{font-size:12px;font-weight:700;color:var(--navy);width:65px;text-align:right;}
+
+/* ── NOTIF ── */
+.notif-row{display:flex;gap:10px;padding:11px 14px;border-bottom:1px solid var(--border);}
+.notif-row:last-child{border-bottom:none;}
+.notif-ico{width:36px;height:36px;background:#EEF2FF;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0;}
+.notif-title{font-size:12px;font-weight:700;color:var(--text);}
+.notif-body{font-size:11px;color:var(--muted);margin-top:3px;line-height:1.5;}
+.notif-ch{display:inline-flex;align-items:center;gap:3px;background:#EEF2FF;border-radius:4px;padding:2px 6px;font-size:9px;color:var(--navy);font-weight:700;margin-top:5px;}
+.notif-time{font-size:9px;color:var(--muted);margin-top:3px;}
+
+/* ── DEPT DASH ── */
+.dept-hero{background:linear-gradient(135deg,#4A148C,#6A1B9A);border-bottom:2px solid #CE93D8;padding:12px;display:grid;grid-template-columns:1fr 1fr;gap:8px;flex-shrink:0;}
+.dept-stat{background:rgba(255,255,255,.1);border-radius:10px;padding:10px;text-align:center;}
+.dept-stat-ico{font-size:20px;}
+.dept-stat-val{color:white;font-size:20px;font-weight:800;}
+.dept-stat-lab{color:rgba(255,255,255,.6);font-size:9px;margin-top:2px;}
+.req-card{background:var(--white);border-radius:12px;margin-bottom:10px;overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--border);}
+.req-header{padding:10px 14px 4px;display:flex;justify-content:space-between;align-items:flex-start;}
+.req-citizen{font-size:13px;font-weight:700;color:var(--text);}
+.req-jaid{font-size:10px;color:var(--muted);}
+.req-scheme{font-size:11px;color:var(--navy);font-weight:600;padding:3px 14px 7px;}
+.req-footer{background:#FAFBFD;border-top:1px solid var(--border);padding:8px 14px;display:flex;justify-content:space-between;align-items:center;}
+
+/* ── DETAIL PAGES ── */
+.detail-hero{background:linear-gradient(135deg,var(--navy-dk),var(--navy));border-bottom:2px solid var(--saffron);padding:16px 14px;flex-shrink:0;}
+.detail-section{background:var(--white);border-radius:12px;border:1px solid var(--border);overflow:hidden;box-shadow:var(--shadow);margin-bottom:12px;}
+.detail-row{display:flex;justify-content:space-between;align-items:flex-start;padding:11px 14px;border-bottom:1px solid var(--border);}
+.detail-row:last-child{border-bottom:none;}
+.detail-key{font-size:11px;color:var(--muted);font-weight:600;max-width:130px;}
+.detail-key-hi{font-family:'Noto Sans Devanagari',sans-serif;font-size:9px;color:var(--muted);margin-top:1px;}
+.detail-val{font-size:12px;font-weight:700;color:var(--text);text-align:right;max-width:180px;}
+.timeline-item{display:flex;gap:12px;padding:10px 14px;border-bottom:1px solid var(--border);}
+.timeline-item:last-child{border-bottom:none;}
+.tl-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0;margin-top:4px;}
+.tl-dot-green{background:var(--green);}
+.tl-dot-orange{background:#E65100;}
+.tl-dot-grey{background:var(--border);}
+.tl-title{font-size:12px;font-weight:700;color:var(--text);}
+.tl-date{font-size:10px;color:var(--muted);margin-top:2px;}
+.tl-desc{font-size:11px;color:var(--muted);margin-top:3px;line-height:1.5;}
+
+/* ── UPLOAD ZONE ── */
+.upload-zone{border:2px dashed var(--border);border-radius:10px;padding:20px;display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer;transition:all .2s;background:var(--white);text-align:center;}
+.upload-zone:hover{border-color:var(--navy);background:#F5F8FF;}
+
+/* ── OPT-OUT MODAL ── */
+.modal-overlay{position:absolute;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.55);z-index:100;display:flex;align-items:flex-end;justify-content:center;}
+.modal-sheet{background:var(--white);border-radius:20px 20px 0 0;padding:20px;width:100%;}
+.modal-title{font-size:15px;font-weight:800;color:var(--text);margin-bottom:4px;}
+.modal-sub{font-size:11px;color:var(--muted);margin-bottom:16px;}
+
+/* ── TRACKING MILESTONE ── */
+.milestone-track{padding:14px;}
+.milestone-step{display:flex;gap:12px;margin-bottom:4px;}
+.ms-col{display:flex;flex-direction:column;align-items:center;}
+.ms-dot{width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;flex-shrink:0;}
+.ms-dot-done{background:var(--green);color:white;}
+.ms-dot-active{background:var(--saffron);color:white;box-shadow:0 0 0 4px rgba(255,107,0,.2);}
+.ms-dot-pending{background:var(--border);color:var(--muted);}
+.ms-line{width:2px;flex:1;min-height:20px;background:var(--border);margin:3px 0;}
+.ms-line-done{background:var(--green);}
+.ms-content{flex:1;padding-bottom:16px;}
+.ms-title{font-size:12px;font-weight:700;color:var(--text);}
+.ms-date{font-size:10px;color:var(--muted);margin-top:2px;}
+.ms-desc{font-size:11px;color:var(--muted);margin-top:3px;line-height:1.5;}
+
+/* ── USER PROFILE ── */
+.profile-hero{background:linear-gradient(160deg,var(--navy-dk),var(--navy));padding:20px 14px;display:flex;flex-direction:column;align-items:center;gap:8px;flex-shrink:0;}
+.profile-avatar{width:64px;height:64px;background:rgba(255,179,0,.2);border:3px solid var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:28px;}
+.profile-name{color:white;font-size:17px;font-weight:800;}
+.profile-jaid{color:var(--gold);font-size:10px;font-weight:700;}
+.profile-tabs{display:flex;background:var(--white);border-bottom:1px solid var(--border);flex-shrink:0;}
+.ptab{flex:1;padding:10px 4px;text-align:center;font-size:10px;font-weight:700;color:var(--muted);cursor:pointer;border-bottom:2.5px solid transparent;transition:all .2s;}
+.ptab.active{color:var(--navy);border-bottom-color:var(--navy);}
+.profile-panel{display:none;}
+.profile-panel.active{display:block;}
+.family-member{display:flex;align-items:center;gap:12px;padding:11px 14px;border-bottom:1px solid var(--border);}
+.family-member:last-child{border-bottom:none;}
+.family-ico{width:40px;height:40px;background:#EEF2FF;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;}
+.family-name{font-size:13px;font-weight:700;color:var(--text);}
+.family-rel{font-size:10px;color:var(--muted);margin-top:2px;}
+
+/* ── DEPT REPORT ── */
+.report-filter{display:flex;gap:6px;padding:10px 14px;background:var(--white);border-bottom:1px solid var(--border);flex-shrink:0;overflow-x:auto;}
+.report-filter::-webkit-scrollbar{display:none;}
+.rf-chip{padding:5px 12px;border-radius:20px;font-size:10px;font-weight:700;cursor:pointer;border:1.5px solid var(--border);background:var(--bg);color:var(--muted);white-space:nowrap;transition:all .2s;}
+.rf-chip.on{background:var(--navy);color:white;border-color:var(--navy);}
+.report-card{background:var(--white);border-radius:12px;border:1px solid var(--border);margin-bottom:10px;overflow:hidden;box-shadow:var(--shadow);}
+.report-hd{background:linear-gradient(90deg,#4A148C,#6A1B9A);padding:10px 14px;display:flex;justify-content:space-between;align-items:center;}
+.report-hd-title{color:white;font-size:12px;font-weight:700;}
+.report-hd-sub{color:rgba(255,255,255,.6);font-size:10px;}
+.report-row{display:flex;justify-content:space-between;align-items:center;padding:9px 14px;border-bottom:1px solid var(--border);}
+.report-row:last-child{border-bottom:none;}
+.report-label{font-size:11px;color:var(--text);font-weight:600;}
+.report-val{font-size:12px;font-weight:800;color:var(--navy);}
+.bar-row{padding:8px 14px;border-bottom:1px solid var(--border);}
+.bar-row:last-child{border-bottom:none;}
+.bar-label{display:flex;justify-content:space-between;margin-bottom:4px;}
+.bar-label-name{font-size:10px;font-weight:700;color:var(--text);}
+.bar-label-val{font-size:10px;font-weight:800;color:var(--navy);}
+.bar-track{height:8px;background:var(--bg);border-radius:4px;overflow:hidden;}
+.bar-fill{height:100%;background:linear-gradient(90deg,#6A1B9A,#CE93D8);border-radius:4px;}
+.download-btn{display:flex;align-items:center;gap:7px;background:var(--green);color:white;border:none;border-radius:8px;padding:9px 14px;font-size:11px;font-weight:700;font-family:'Noto Sans',sans-serif;cursor:pointer;transition:all .2s;}
+.download-btn:hover{background:#155f30;transform:translateY(-1px);}
+</style>
+</head>
+<body>
+<div class="outer-label">SMART · Rajasthan · Prototype v3</div>
+<div class="phone">
+
+  <!-- STATUS BAR -->
+  <div class="status-bar" id="status-bar" style="display:none;">
+    <div style="display:flex;align-items:center;">
+      
+      <div class="sb-gov" style="margin-left:7px;">
+        <div class="sb-gov-hi">राजस्थान सरकार</div>
+        <div class="sb-gov-en">SMART Portal</div>
+      </div>
+    </div>
+    <div class="sb-right">smart.rajasthan.gov.in<br/>🔒 Secured</div>
+  </div>
+
+  <!-- ══ SPLASH ══ -->
+  <div class="screen active" id="screen-splash">
+    <img src="smart_logo_large.jpg" class="splash-logo"/>
+    <div style="color:white;font-size:28px;font-weight:800;letter-spacing:-1px;z-index:1;">SMART</div>
+    <div class="splash-gov-row">राजस्थान सरकार &nbsp;•&nbsp; Government of Rajasthan</div>
+    <div class="splash-tagline">Services Management with Artificial Intelligence and Real Time system</div>
+    <div class="splash-url">🌐 smart.rajasthan.gov.in</div>
+    <div class="splash-bar"><div class="splash-bar-fill"></div></div>
+    <div class="splash-powered">Powered by DoIT&amp;C Rajasthan</div>
+  </div>
+
+  <!-- ══ LOGIN ══ -->
+  <div class="screen" id="screen-login">
+    <div class="login-hero">
+      <div class="login-logo-row">
+        <img src="smart_logo_large.jpg" class="login-logo-img"/>
+        <div>
+          <div style="color:rgba(255,255,255,.5);font-size:9px;letter-spacing:2px;text-transform:uppercase;font-family:'Noto Sans Devanagari',sans-serif;">राजस्थान सरकार</div>
+          <div class="login-title">SMART</div>
+          <div class="login-subtitle">Services Management with Artificial Intelligence and Real Time system</div>
+        </div>
+      </div>
+      <div class="login-url">🌐 smart.rajasthan.gov.in</div>
+    </div>
+    <div class="login-body">
+      <div class="info-box">🔐 <strong>Jan Aadhaar ID</strong> से लॉगिन करें — OTP आपके पंजीकृत मोबाइल नंबर पर भेजा जाएगा।</div>
+      <div>
+        <div class="form-label">Jan Aadhaar ID / जन आधार आईडी</div>
+        <input class="input" id="jan-id-input" placeholder="XXXX-XXXX-XXXX" value="9988-7766-5544"/>
+      </div>
+      <button class="btn btn-navy" onclick="goScreen('otp')">OTP भेजें &nbsp;→&nbsp; Send OTP</button>
+      <div class="divider">या  •  OR</div>
+      <button class="btn-rajsso-full" onclick="goScreen('home')">
+        <span style="font-size:16px;">🔐</span>
+        <span>Login with Raj SSO</span>
+        <span class="sso-badge">SSO</span>
+      </button>
+      <div style="background:#EEF4FF;border:1px solid rgba(21,101,192,.2);border-radius:8px;padding:9px 12px;font-size:10px;color:#1565C0;line-height:1.6;">
+        ℹ️ Raj SSO से लॉगिन करने के लिए आपका SSO ID और Jan Aadhaar लिंक होना आवश्यक है।
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ OTP ══ -->
+  <div class="screen" id="screen-otp">
+    <div class="top-bar">
+      <button class="back-btn" onclick="goBack()">←</button>
+      <div class="tb-titles">
+        <div class="tb-title">OTP सत्यापन &nbsp;•&nbsp; Verify OTP</div>
+        <div class="tb-sub">Jan Aadhaar Authentication</div>
+      </div>
+    </div>
+    <div class="pad gap fade-in" style="flex:1;overflow-y:auto;">
+      <div style="text-align:center;padding-top:12px;">
+        <div style="font-size:44px;margin-bottom:10px;">📱</div>
+        <div style="font-weight:700;font-size:14px;color:var(--text);">OTP भेजा गया</div>
+        <div style="font-size:12px;color:var(--muted);margin-top:3px;">6-अंकीय OTP दर्ज करें</div>
+        <div style="font-size:12px;color:var(--navy);font-weight:700;margin-top:4px;">9988-7766-5544</div>
+      </div>
+      <div class="otp-wrap">
+        <input class="otp-box" maxlength="1" oninput="otpNext(this,0)"/>
+        <input class="otp-box" maxlength="1" oninput="otpNext(this,1)"/>
+        <input class="otp-box" maxlength="1" oninput="otpNext(this,2)"/>
+        <input class="otp-box" maxlength="1" oninput="otpNext(this,3)"/>
+        <input class="otp-box" maxlength="1" oninput="otpNext(this,4)"/>
+        <input class="otp-box" maxlength="1" oninput="otpNext(this,5)"/>
+      </div>
+      <button class="btn btn-navy" onclick="goScreen('home')">सत्यापित करें &nbsp;→&nbsp; Verify &amp; Login</button>
+      <div style="text-align:center;font-size:11px;color:var(--muted);">OTP पुनः भेजें / Resend OTP in <strong>00:45</strong></div>
+      <div class="info-box">🔒 यह OTP 5 मिनट के लिए वैध है। इसे किसी से शेयर न करें।</div>
+    </div>
+  </div>
+
+  <!-- ══ HOME ══ -->
+  <div class="screen" id="screen-home">
+    <div class="home-hero">
+      <div class="hero-top">
+        <div>
+          <div class="hero-greet">नमस्ते 🙏 &nbsp;•&nbsp; Welcome</div>
+          <div class="hero-name">Sunita Devi</div>
+          <div class="hero-jaid">🪪 JA: 9988-7766-5544</div>
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:flex-end;gap:6px;">
+          <div class="notif-btn" onclick="goScreen('notifications',true)">
+            🔔<div class="notif-dot"></div>
+          </div>
+          <div style="font-size:8px;color:rgba(255,255,255,.35);text-align:right;">smart<br/>rajasthan.gov.in</div>
+        </div>
+      </div>
+      <!-- UPDATED: New dashboard stats -->
+      <div class="stats-strip">
+        <div class="stat-pill"><div class="stat-val">7</div><div class="stat-lab">Eligible Services</div></div>
+        <div class="stat-pill"><div class="stat-val">4</div><div class="stat-lab">Services Availed</div></div>
+        <div class="stat-pill"><div class="stat-val">1</div><div class="stat-lab">Opt-Out Services</div></div>
+      </div>
+    </div>
+    <div style="flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:12px;">
+      <div class="dbt-banner" onclick="setTab('dbt');goScreen('dbt',true)">
+        <div class="dbt-ico">💰</div>
+        <div>
+          <div class="dbt-label">DBT Received / प्राप्त राशि</div>
+          <div class="dbt-amount">₹68,500</div>
+          <div class="dbt-sub">2026 &nbsp;•&nbsp; View All Transactions →</div>
+        </div>
+      </div>
+      <div>
+        <div class="section-hd">नागरिक सेवाएँ &nbsp;•&nbsp; Citizen Services</div>
+        <div class="feature-grid">
+          <div class="feature-tile" onclick="setTab('schemes');goScreen('schemes',true)"><div class="tile-ico">📋</div><div><div class="tile-en">My Schemes</div><div class="tile-hi">मेरी योजनाएं</div></div><div class="tile-arrow">›</div></div>
+          <div class="feature-tile" onclick="goScreen('eligible',true)"><div class="tile-ico">⭐</div><div><div class="tile-en">Eligible Schemes</div><div class="tile-hi">पात्र योजनाएं</div></div><div class="tile-arrow">›</div></div>
+          <div class="feature-tile" onclick="setTab('docs');goScreen('documents',true)"><div class="tile-ico">📄</div><div><div class="tile-en">Documents</div><div class="tile-hi">दस्तावेज़</div></div><div class="tile-arrow">›</div></div>
+          <div class="feature-tile" onclick="goScreen('ledger',true)"><div class="tile-ico">📊</div><div><div class="tile-en">Annual Ledger</div><div class="tile-hi">वार्षिक खाता</div></div><div class="tile-arrow">›</div></div>
+          <!-- UPDATED: Submit Info replaced with User Profile -->
+          <div class="feature-tile" onclick="goScreen('user-profile',true)"><div class="tile-ico">👤</div><div><div class="tile-en">User Profile</div><div class="tile-hi">प्रोफ़ाइल</div></div><div class="tile-arrow">›</div></div>
+          <div class="feature-tile" onclick="goScreen('optout',true)"><div class="tile-ico">🚫</div><div><div class="tile-en">Opt-out</div><div class="tile-hi">बाहर जाएं</div></div><div class="tile-arrow">›</div></div>
+        </div>
+      </div>
+      <div>
+        <div class="section-hd">विभाग पोर्टल &nbsp;•&nbsp; Department</div>
+        <div class="dept-tile" onclick="goScreen('dashboard',true)">
+          <div style="font-size:26px;">📊</div>
+          <div style="flex:1;">
+            <div style="color:white;font-size:13px;font-weight:700;">Department Dashboard</div>
+            <div style="color:rgba(255,255,255,.6);font-size:10px;margin-top:2px;font-family:'Noto Sans Devanagari',sans-serif;">नागरिक अनुरोध ट्रैक करें</div>
+          </div>
+          <div style="color:rgba(255,255,255,.5);font-size:18px;">›</div>
+        </div>
+      </div>
+      <div style="text-align:center;font-size:9px;color:var(--muted);padding-bottom:4px;">DoIT&amp;C, Government of Rajasthan &nbsp;•&nbsp; 🌐 smart.rajasthan.gov.in</div>
+    </div>
+  </div>
+
+  <!-- ══ MY SCHEMES ══ (UPDATED: no consent toggle, clickable for detail+tracking) -->
+  <div class="screen" id="screen-schemes">
+    <div class="top-bar">
+      <button class="back-btn" onclick="goBack()">←</button>
+      <div class="tb-titles"><div class="tb-title">My Schemes / मेरी योजनाएं</div><div class="tb-sub">Tap a scheme to view details &amp; track</div></div>
+      <div class="tb-badge">4</div>
+    </div>
+    <div style="flex:1;overflow-y:auto;padding:14px;" class="fade-in">
+      <div class="info-box" style="margin-bottom:12px;">📋 आप <strong>4 योजनाओं</strong> में नामांकित हैं। किसी भी योजना पर टैप करके विवरण और आवेदन की स्थिति देखें।</div>
+
+      <div class="scheme-card" onclick="goScreen('scheme-my-detail',true)">
+        <div class="scheme-meta"><div><div class="scheme-name">Lado Protsahan Yojna</div><div class="scheme-name-hi">लाडो प्रोत्साहन योजना</div><div class="scheme-dept">🏛 Medical, Health &amp; Family Welfare Department</div></div><div style="text-align:right;"><div class="scheme-amount">₹2,00,000</div><span class="badge badge-active" style="margin-top:4px;display:block;">Active</span></div></div>
+        <div class="scheme-footer"><span class="badge badge-active">📄 Consented</span><span style="font-size:10px;color:var(--navy);font-weight:700;">Track Progress →</span></div>
+      </div>
+
+      <div class="scheme-card" onclick="goScreen('scheme-my-detail',true)">
+        <div class="scheme-meta"><div><div class="scheme-name">Palanhaar Yojana</div><div class="scheme-name-hi">पालनहार योजना</div><div class="scheme-dept">🏛 Social Justice and Empowerment Department</div></div><div style="text-align:right;"><div class="scheme-amount">₹1,500/mo</div><span class="badge badge-active" style="margin-top:4px;display:block;">Active</span></div></div>
+        <div class="scheme-footer"><span class="badge badge-active">💰 Funds Disbursed</span><span style="font-size:10px;color:var(--navy);font-weight:700;">Track Progress →</span></div>
+      </div>
+
+      <div class="scheme-card" onclick="goScreen('scheme-my-detail',true)">
+        <div class="scheme-meta"><div><div class="scheme-name">Gargi Puraskar Applications</div><div class="scheme-name-hi">गार्गी पुरस्कार आवेदन</div><div class="scheme-dept">🏛 School Education Department</div></div><div style="text-align:right;"><div class="scheme-amount">₹5,000</div><span class="badge badge-pending" style="margin-top:4px;display:block;">Pending</span></div></div>
+        <div class="scheme-footer"><span class="badge badge-pending">⏳ Processing</span><span style="font-size:10px;color:var(--saffron);font-weight:700;">Track Progress →</span></div>
+      </div>
+
+      <div class="scheme-card" onclick="goScreen('scheme-my-detail',true)">
+        <div class="scheme-meta"><div><div class="scheme-name">Janani Suraksha Yojana</div><div class="scheme-name-hi">जननी सुरक्षा योजना</div><div class="scheme-dept">🏛 Medical, Health &amp; Family Welfare Department</div></div><div style="text-align:right;"><div class="scheme-amount">₹1,400</div><span class="badge badge-active" style="margin-top:4px;display:block;">Active</span></div></div>
+        <div class="scheme-footer"><span class="badge badge-active">🏥 Benefit Availed</span><span style="font-size:10px;color:var(--navy);font-weight:700;">Track Progress →</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ SCHEME MY DETAIL + TRACKING ══ -->
+  <div class="screen" id="screen-scheme-my-detail">
+    <div class="top-bar">
+      <button class="back-btn" onclick="goBack()">←</button>
+      <div class="tb-titles"><div class="tb-title">Scheme Detail / योजना विवरण</div><div class="tb-sub">Status &amp; Application Tracking</div></div>
+    </div>
+    <div style="flex:1;overflow-y:auto;padding:14px;" class="fade-in">
+      <!-- Hero -->
+      <div style="background:linear-gradient(135deg,var(--navy-dk),var(--navy));border-radius:12px;padding:16px;margin-bottom:14px;border-bottom:3px solid var(--saffron);">
+        <div style="color:rgba(255,255,255,.55);font-size:9px;letter-spacing:1px;text-transform:uppercase;font-family:'Noto Sans Devanagari',sans-serif;">Medical, Health &amp; Family Welfare Department</div>
+        <div style="color:white;font-size:16px;font-weight:800;margin-top:4px;line-height:1.3;">Lado Protsahan Yojna</div>
+        <div style="color:rgba(255,255,255,.6);font-size:11px;font-family:'Noto Sans Devanagari',sans-serif;margin-top:2px;">लाडो प्रोत्साहन योजना</div>
+        <div style="display:flex;align-items:center;gap:8px;margin-top:10px;">
+          <div style="background:rgba(255,179,0,.2);border:1px solid rgba(255,179,0,.4);border-radius:6px;padding:4px 10px;color:var(--gold);font-size:12px;font-weight:800;">₹2,00,000 Total Benefit</div>
+          <span class="badge badge-active">Active</span>
+        </div>
+      </div>
+
+      <!-- Scheme Info -->
+      <div class="section-hd">योजना की जानकारी</div>
+      <div class="detail-section">
+        <div class="detail-row"><div><div class="detail-key">Scheme Code</div></div><div class="detail-val">LPY-RJ-2024</div></div>
+        <div class="detail-row"><div><div class="detail-key">Implementing Dept</div></div><div class="detail-val">Medical, Health &amp; Family Welfare Department, Rajasthan</div></div>
+        <div class="detail-row"><div><div class="detail-key">Benefit Amount</div></div><div class="detail-val">₹2,00,000 (Savings Bond)</div></div>
+        <div class="detail-row"><div><div class="detail-key">Disbursement</div></div><div class="detail-val">Direct Bank Transfer (DBT)</div></div>
+        <div class="detail-row"><div><div class="detail-key">Application No.</div></div><div class="detail-val">#RJ-2024-8821</div></div>
+        <div class="detail-row"><div><div class="detail-key">Consent Date</div></div><div class="detail-val">01 Mar 2026</div></div>
+      </div>
+
+      <!-- APPLICATION TRACKING MILESTONES -->
+      <div class="section-hd" style="margin-top:4px;">Application Tracking / आवेदन ट्रैकिंग</div>
+      <div class="detail-section">
+        <div class="milestone-track">
+          <!-- Milestone 1: Consent -->
+          <div class="milestone-step">
+            <div class="ms-col">
+              <div class="ms-dot ms-dot-done">✓</div>
+              <div class="ms-line ms-line-done"></div>
+            </div>
+            <div class="ms-content">
+              <div class="ms-title">✅ Consent Given / सहमति दी गई</div>
+              <div class="ms-date">01 Mar 2026, 10:15 AM</div>
+              <div class="ms-desc">OTP-verified consent recorded on SMART portal.</div>
+            </div>
+          </div>
+          <!-- Milestone 2: Accepted by Dept -->
+          <div class="milestone-step">
+            <div class="ms-col">
+              <div class="ms-dot ms-dot-done">✓</div>
+              <div class="ms-line ms-line-done"></div>
+            </div>
+            <div class="ms-content">
+              <div class="ms-title">📥 Application Accepted by Medical, Health &amp; Family Welfare Department</div>
+              <div class="ms-date">03 Mar 2026, 11:30 AM</div>
+              <div class="ms-desc">Application received and accepted by the Medical, Health &amp; Family Welfare Department.</div>
+            </div>
+          </div>
+          <!-- Milestone 3: Submitted to Dept -->
+          <div class="milestone-step">
+            <div class="ms-col">
+              <div class="ms-dot ms-dot-done">✓</div>
+              <div class="ms-line ms-line-done"></div>
+            </div>
+            <div class="ms-content">
+              <div class="ms-title">📋 Submitted to Medical, Health &amp; Family Welfare Department for Processing</div>
+              <div class="ms-date">05 Mar 2026, 2:00 PM</div>
+              <div class="ms-desc">Application submitted to Medical, Health &amp; Family Welfare Department for eligibility verification and processing.</div>
+            </div>
+          </div>
+          <!-- Milestone 4: Funds Disbursed (financial scheme) -->
+          <div class="milestone-step">
+            <div class="ms-col">
+              <div class="ms-dot ms-dot-active">₹</div>
+              <div class="ms-line"></div>
+            </div>
+            <div class="ms-content">
+              <div class="ms-title">💰 Funds Disbursed / राशि जारी</div>
+              <div class="ms-date">15 Mar 2026 (Instalment 1–3)</div>
+              <div class="ms-desc">₹1,00,000 credited to SBI ****4521 via DBT as Savings Bond (1st tranche). Remaining ₹1,00,000 pending on milestone completion.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ ELIGIBLE SCHEMES ══ -->
+  <div class="screen" id="screen-eligible">
+    <div class="top-bar">
+      <button class="back-btn" onclick="goBack()">←</button>
+      <div class="tb-titles"><div class="tb-title">Eligible Schemes / पात्र योजनाएं</div><div class="tb-sub">New Benefits Available</div></div>
+      <div class="tb-badge">3</div>
+    </div>
+    <div style="flex:1;overflow-y:auto;padding:14px;" class="fade-in">
+
+      <!-- ── SECTION 1: ELIGIBLE (100%) ── -->
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px;">
+        <div style="background:var(--green);color:white;font-size:9px;font-weight:800;padding:3px 10px;border-radius:20px;letter-spacing:.5px;text-transform:uppercase;">✅ Eligible</div>
+        <div style="flex:1;height:1.5px;background:var(--green);opacity:.25;border-radius:1px;"></div>
+        <div style="font-size:9px;color:var(--green);font-weight:700;">100% Match</div>
+      </div>
+      <div class="info-box" style="margin-bottom:12px;background:#E6F4EC;border-left-color:var(--green);color:var(--green);">🎯 आप इन योजनाओं के लिए पूरी तरह पात्र हैं। OTP Consent देकर अभी आवेदन करें।</div>
+
+      <div class="scheme-card" style="border-left:3px solid var(--green);">
+        <div class="scheme-meta"><div><div class="scheme-name">Balika Protsahan Puraskar Yojna</div><div class="scheme-name-hi">बालिका प्रोत्साहन पुरस्कार योजना</div><div class="scheme-dept">🏛 School Education Department</div></div><div class="scheme-amount">₹3,000</div></div>
+        <div style="padding:0 14px 12px;">
+          <div class="match-row">
+            <div class="match-label-left">Eligibility</div>
+            <div class="match-track"><div class="match-fill" style="width:100%;background:linear-gradient(90deg,var(--green),#4CAF50);"></div></div>
+            <div class="match-pct" style="color:var(--green);">100%</div>
+          </div>
+          <div style="display:flex;gap:8px;margin-top:10px;">
+            <button class="btn-sm btn-sm-green" style="flex:1;" onclick="showConsentOTP('Balika Protsahan Puraskar Yojna')">🔐 OTP Consent दें</button>
+            <button class="btn-sm btn-sm-outline" onclick="openEligibleDetail(false)">विवरण देखें</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── SECTION 2: POTENTIALLY ELIGIBLE (<100%) ── -->
+      <div style="display:flex;align-items:center;gap:8px;margin-top:18px;margin-bottom:10px;">
+        <div style="background:#E65100;color:white;font-size:9px;font-weight:800;padding:3px 10px;border-radius:20px;letter-spacing:.5px;text-transform:uppercase;">⚠️ Potentially Eligible</div>
+        <div style="flex:1;height:1.5px;background:#E65100;opacity:.25;border-radius:1px;"></div>
+        <div style="font-size:9px;color:#E65100;font-weight:700;">&lt;100% Match</div>
+      </div>
+      <div style="background:#FFF3E0;border-left:3px solid #E65100;border-radius:8px;padding:9px 12px;font-size:11px;color:#BF360C;line-height:1.6;margin-bottom:12px;">⚠️ इन योजनाओं के लिए कुछ जानकारी अधूरी है। पूरी जानकारी जमा करने के बाद OTP Consent उपलब्ध होगा।</div>
+
+      <div class="scheme-card" style="border-left:3px solid #FFB300;opacity:.92;">
+        <div class="scheme-meta"><div><div class="scheme-name">Mukhyamantri Ekal Naari Samman Pension Yojana</div><div class="scheme-name-hi">मुख्यमंत्री एकल नारी सम्मान पेंशन योजना</div><div class="scheme-dept">🏛 Social Justice and Empowerment Department</div></div><div class="scheme-amount">₹1,500/mo</div></div>
+        <div style="padding:0 14px 12px;">
+          <div class="match-row">
+            <div class="match-label-left">Eligibility</div>
+            <div class="match-track"><div class="match-fill" style="width:88%;background:linear-gradient(90deg,#E65100,#FFB300);"></div></div>
+            <div class="match-pct" style="color:#E65100;">88%</div>
+          </div>
+          <div style="background:#FFF8E1;border:1px solid #FFD54F;border-radius:8px;padding:8px 10px;margin-top:10px;font-size:10px;color:#E65100;line-height:1.5;">
+            ⚠️ <strong>Pending Info:</strong> Income certificate required. Please submit to the <strong>Social Justice and Empowerment Department</strong>.
+          </div>
+          <div style="display:flex;gap:8px;margin-top:10px;">
+            <button class="btn-sm" style="flex:1;background:var(--bg);color:var(--muted);border:1.5px solid var(--border);cursor:not-allowed;opacity:.65;" disabled title="Complete pending information to enable OTP Consent">🔐 OTP Consent</button>
+            <button class="btn-sm btn-sm-outline" onclick="openEligibleDetail(true)">विवरण देखें</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="scheme-card" style="border-left:3px solid #FFB300;opacity:.92;">
+        <div class="scheme-meta"><div><div class="scheme-name">Pre Matric Scholarship for Students</div><div class="scheme-name-hi">प्री मैट्रिक छात्रवृत्ति</div><div class="scheme-dept">🏛 Social Justice and Empowerment Department</div></div><div class="scheme-amount">₹2,500</div></div>
+        <div style="padding:0 14px 12px;">
+          <div class="match-row">
+            <div class="match-label-left">Eligibility</div>
+            <div class="match-track"><div class="match-fill" style="width:75%;background:linear-gradient(90deg,#E65100,#FFB300);"></div></div>
+            <div class="match-pct" style="color:#E65100;">75%</div>
+          </div>
+          <div style="background:#FFF8E1;border:1px solid #FFD54F;border-radius:8px;padding:8px 10px;margin-top:10px;font-size:10px;color:#E65100;line-height:1.5;">
+            ⚠️ <strong>Pending Info:</strong> School enrollment certificate &amp; caste certificate required. Please submit to the <strong>Social Justice and Empowerment Department</strong>.
+          </div>
+          <div style="display:flex;gap:8px;margin-top:10px;">
+            <button class="btn-sm" style="flex:1;background:var(--bg);color:var(--muted);border:1.5px solid var(--border);cursor:not-allowed;opacity:.65;" disabled title="Complete pending information to enable OTP Consent">🔐 OTP Consent</button>
+            <button class="btn-sm btn-sm-outline" onclick="openEligibleDetail(true)">विवरण देखें</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Consent OTP Modal -->
+  <div id="consent-otp-modal" style="display:none;position:absolute;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.55);z-index:200;align-items:flex-end;justify-content:center;flex-direction:column;">
+    <div style="background:var(--white);border-radius:20px 20px 0 0;padding:20px;width:100%;">
+      <div style="font-size:15px;font-weight:800;color:var(--text);margin-bottom:2px;">🔐 OTP Consent</div>
+      <div id="consent-scheme-name" style="font-size:11px;color:var(--navy);font-weight:700;margin-bottom:4px;"></div>
+      <div style="font-size:11px;color:var(--muted);margin-bottom:14px;line-height:1.5;">+91 98765 ***10 पर OTP भेजा गया। इस योजना हेतु अपनी सहमति दर्ज करने के लिए OTP दर्ज करें।</div>
+      <div class="otp-wrap" style="margin:0 0 14px;">
+        <input class="otp-box" style="width:40px;height:48px;font-size:18px;" maxlength="1"/>
+        <input class="otp-box" style="width:40px;height:48px;font-size:18px;" maxlength="1"/>
+        <input class="otp-box" style="width:40px;height:48px;font-size:18px;" maxlength="1"/>
+        <input class="otp-box" style="width:40px;height:48px;font-size:18px;" maxlength="1"/>
+        <input class="otp-box" style="width:40px;height:48px;font-size:18px;" maxlength="1"/>
+        <input class="otp-box" style="width:40px;height:48px;font-size:18px;" maxlength="1"/>
+      </div>
+      <div style="display:flex;gap:8px;">
+        <button class="btn" style="flex:1;background:var(--green);color:white;font-size:12px;" onclick="closeConsentOTP(true)">✅ Consent दें &amp; Confirm</button>
+        <button class="btn" style="flex:1;background:var(--bg);color:var(--muted);border:1px solid var(--border);font-size:12px;" onclick="closeConsentOTP(false)">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Consent Success Toast -->
+  <div id="consent-toast" style="display:none;position:absolute;bottom:100px;left:14px;right:14px;background:var(--green);color:white;border-radius:10px;padding:12px 14px;font-size:12px;font-weight:700;z-index:300;text-align:center;box-shadow:0 4px 16px rgba(0,0,0,.2);">
+    ✅ Consent सफलतापूर्वक दर्ज किया गया!
+  </div>
+
+  <!-- ══ ELIGIBLE SCHEME DETAIL (no upload) ══ -->
+  <div class="screen" id="screen-scheme-eligible-detail">
+    <div class="top-bar">
+      <button class="back-btn" onclick="goBack()">←</button>
+      <div class="tb-titles"><div class="tb-title">Scheme Detail / योजना विवरण</div><div class="tb-sub">Eligibility &amp; Benefits</div></div>
+    </div>
+    <div style="flex:1;overflow-y:auto;padding:14px;" class="fade-in">
+      <div style="background:linear-gradient(135deg,var(--navy-dk),var(--navy));border-radius:12px;padding:16px;margin-bottom:14px;border-bottom:3px solid var(--saffron);">
+        <div style="color:rgba(255,255,255,.55);font-size:9px;letter-spacing:1px;text-transform:uppercase;">School Education Department</div>
+        <div style="color:white;font-size:16px;font-weight:800;margin-top:4px;line-height:1.3;">Balika Protsahan Puraskar Yojna</div>
+        <div style="color:rgba(255,255,255,.6);font-size:11px;font-family:'Noto Sans Devanagari',sans-serif;margin-top:2px;">बालिका प्रोत्साहन पुरस्कार योजना</div>
+        <div style="display:flex;align-items:center;gap:8px;margin-top:10px;">
+          <div style="background:rgba(255,179,0,.2);border:1px solid rgba(255,179,0,.4);border-radius:6px;padding:4px 10px;color:var(--gold);font-size:12px;font-weight:800;">₹3,000 Total Benefit</div>
+          <span class="badge badge-active">97% Match</span>
+        </div>
+      </div>
+
+      <div class="section-hd">योजना की जानकारी</div>
+      <div class="detail-section">
+        <div class="detail-row"><div><div class="detail-key">Scheme Code</div></div><div class="detail-val">BPPY-RJ-2023</div></div>
+        <div class="detail-row"><div><div class="detail-key">Implementing Dept</div></div><div class="detail-val">School Education Department, Rajasthan</div></div>
+        <div class="detail-row"><div><div class="detail-key">Benefit Amount</div></div><div class="detail-val">₹3,000 (One-time Award)</div></div>
+        <div class="detail-row"><div><div class="detail-key">Disbursement</div></div><div class="detail-val">Direct Bank Transfer (DBT)</div></div>
+        <div class="detail-row"><div><div class="detail-key">Scheme Type</div></div><div class="detail-val">Girl Education Incentive</div></div>
+        <div class="detail-row"><div><div class="detail-key">Launch Year</div></div><div class="detail-val">2023</div></div>
+      </div>
+
+      <div class="section-hd" style="margin-top:4px;">पात्रता मानदंड</div>
+      <div class="detail-section">
+        <div class="detail-row"><div><div class="detail-key">Residence</div></div><div class="detail-val">Rajasthan Domicile Required</div></div>
+        <div class="detail-row"><div><div class="detail-key">Category</div></div><div class="detail-val">Girls scoring 75%+ in Class 10</div></div>
+        <div class="detail-row"><div><div class="detail-key">School Type</div></div><div class="detail-val">Govt / Govt-Aided Schools</div></div>
+        <div class="detail-row"><div><div class="detail-key">Jan Aadhaar</div></div><div class="detail-val">Mandatory</div></div>
+        <div class="detail-row"><div><div class="detail-key">Bank Account</div></div><div class="detail-val">Aadhaar-linked Required</div></div>
+      </div>
+
+      <!-- Document Status — no upload option -->
+      <div class="section-hd" style="margin-top:4px;">Document Status</div>
+      <div class="detail-section">
+        <div class="detail-row"><div class="detail-key">📄 Jan Aadhaar Card</div><div><span class="badge badge-active">Verified ✓</span></div></div>
+        <div class="detail-row"><div class="detail-key">🏛 Domicile Certificate</div><div><span class="badge badge-active">Verified ✓</span></div></div>
+        <div class="detail-row"><div class="detail-key">🏦 Bank Passbook</div><div><span class="badge badge-active">Verified ✓</span></div></div>
+        <div class="detail-row">
+          <div>
+            <div class="detail-key">🏫 School Marksheet (Class 10)</div>
+            <div style="font-size:10px;color:var(--red);margin-top:3px;">Please submit to School Education Department</div>
+          </div>
+          <span class="badge badge-pending">Pending</span>
+        </div>
+        <div class="detail-row">
+          <div>
+            <div class="detail-key">📋 Caste Certificate</div>
+            <div style="font-size:10px;color:var(--red);margin-top:3px;">Please submit to Revenue Dept</div>
+          </div>
+          <span class="badge badge-pending">Pending</span>
+        </div>
+      </div>
+
+      <div class="warn-box" style="margin-bottom:12px;">ℹ️ Pending documents कृपया संबंधित विभाग के पोर्टल पर अपलोड करें।</div>
+
+      <!-- Instalment Timeline -->
+      <div class="section-hd" style="margin-top:4px;">लाभ विवरण</div>
+      <div class="detail-section">
+        <div class="timeline-item"><div class="tl-dot tl-dot-green"></div><div><div class="tl-title">Award Amount &nbsp;•&nbsp; ₹3,000</div><div class="tl-date">On Class 10 Result with 75%+</div></div></div>
+        <div class="timeline-item"><div class="tl-dot tl-dot-grey"></div><div><div class="tl-title">Application Verification</div><div class="tl-date">By School Education Department</div></div></div>
+        <div class="timeline-item"><div class="tl-dot tl-dot-grey"></div><div><div class="tl-title">DBT Transfer</div><div class="tl-date">Directly to Bank Account</div></div></div>
+      </div>
+
+      <div id="detail-otp-btn-wrap" style="margin-bottom:8px;"></div>
+    </div>
+  </div>
+
+  <!-- ══ DBT ══ -->
+  <div class="screen" id="screen-dbt">
+    <div class="top-bar">
+      <button class="back-btn" onclick="goBack()">←</button>
+      <div class="tb-titles"><div class="tb-title">DBT Status / भुगतान स्थिति</div><div class="tb-sub">Direct Benefit Transfer</div></div>
+    </div>
+    <div class="ledger-hero">
+      <div class="ledger-lab">2026 में कुल DBT प्राप्त / Total Credited</div>
+      <div class="ledger-amt">₹68,500</div>
+      <div class="ledger-sub">↑ 3 transactions credited</div>
+    </div>
+    <div style="flex:1;overflow-y:auto;padding:14px;" class="fade-in">
+      <div class="card">
+        <div class="dbt-row"><div class="dbt-row-ico">💳</div><div class="dbt-row-det"><div class="dbt-row-name">Palanhaar Yojana</div><div class="dbt-row-meta">🏦 SBI ****4521 &nbsp;•&nbsp; 01 Apr 2026</div></div><div class="dbt-row-right"><div class="dbt-row-amt">₹1,500</div><span class="badge badge-active">Credited</span></div></div>
+        <div class="dbt-row"><div class="dbt-row-ico">💳</div><div class="dbt-row-det"><div class="dbt-row-name">Lado Protsahan Yojna</div><div class="dbt-row-meta">🏦 SBI ****4521 &nbsp;•&nbsp; 15 Mar 2026</div></div><div class="dbt-row-right"><div class="dbt-row-amt">₹1,00,000</div><span class="badge badge-active">Credited</span></div></div>
+        <div class="dbt-row"><div class="dbt-row-ico">💳</div><div class="dbt-row-det"><div class="dbt-row-name">Janani Suraksha Yojana</div><div class="dbt-row-meta">🏦 SBI ****4521 &nbsp;•&nbsp; 28 Feb 2026</div></div><div class="dbt-row-right"><div class="dbt-row-amt">₹1,400</div><span class="badge badge-active">Credited</span></div></div>
+        <div class="dbt-row"><div class="dbt-row-ico">💳</div><div class="dbt-row-det"><div class="dbt-row-name">Gargi Puraskar Applications</div><div class="dbt-row-meta">🏦 SBI ****4521 &nbsp;•&nbsp; 05 Jan 2026</div></div><div class="dbt-row-right"><div class="dbt-row-amt">₹5,000</div><span class="badge badge-pending">Pending</span></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ DOCUMENTS ══ -->
+  <div class="screen" id="screen-documents">
+    <div class="top-bar">
+      <button class="back-btn" onclick="goBack()">←</button>
+      <div class="tb-titles"><div class="tb-title">Documents / दस्तावेज़</div><div class="tb-sub">Rajasthan e-Vault</div></div>
+    </div>
+    <div style="flex:1;overflow-y:auto;padding:14px;" class="fade-in">
+      <div class="info-box" style="margin-bottom:12px;">📂 आपके दस्तावेज़ <strong>e-Vault Rajasthan</strong> में सुरक्षित हैं। Download करें।</div>
+      <div class="card">
+        <div class="doc-row"><div class="doc-ico">📄</div><div class="doc-info"><div class="doc-name">Domicile Certificate</div><div class="doc-name-hi">मूल निवास प्रमाण पत्र</div><div class="doc-meta">📌 Revenue Dept &nbsp;•&nbsp; Jan 2025</div></div><div class="doc-dl">⬇</div></div>
+        <div class="doc-row"><div class="doc-ico">🪪</div><div class="doc-info"><div class="doc-name">Jan Aadhaar e-Card</div><div class="doc-name-hi">जन आधार ई-कार्ड</div><div class="doc-meta">📌 DoIT&amp;C, Rajasthan &nbsp;•&nbsp; Mar 2024</div></div><div class="doc-dl">⬇</div></div>
+        <div class="doc-row"><div class="doc-ico">📋</div><div class="doc-info"><div class="doc-name">Palanhaar Benefit Letter</div><div class="doc-name-hi">पालनहार लाभ पत्र</div><div class="doc-meta">📌 Social Justice and Empowerment Department &nbsp;•&nbsp; Dec 2025</div></div><div class="doc-dl">⬇</div></div>
+        <div class="doc-row"><div class="doc-ico">📜</div><div class="doc-info"><div class="doc-name">Lado Protsahan Sanction Order</div><div class="doc-name-hi">लाडो प्रोत्साहन स्वीकृति आदेश</div><div class="doc-meta">📌 Medical, Health &amp; Family Welfare Department &nbsp;•&nbsp; Nov 2025</div></div><div class="doc-dl">⬇</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ LEDGER ══ -->
+  <div class="screen" id="screen-ledger">
+    <div class="top-bar">
+      <button class="back-btn" onclick="goBack()">←</button>
+      <div class="tb-titles"><div class="tb-title">Annual Ledger / वार्षिक लेजर</div><div class="tb-sub">Month &amp; Year-wise Benefits</div></div>
+    </div>
+    <div class="ledger-hero">
+      <div class="ledger-lab" id="ledger-year-label">2026 में कुल लाभ / Total Benefits 2026</div>
+      <div class="ledger-amt" id="ledger-total">₹45,000</div>
+      <div class="ledger-sub">माह-वार एवं वर्ष-वार विवरण</div>
+    </div>
+    <div class="year-tabs">
+      <div class="year-tab on" onclick="switchYear(2026,this)">2026</div>
+      <div class="year-tab" onclick="switchYear(2025,this)">2025</div>
+    </div>
+    <div style="flex:1;overflow-y:auto;" class="fade-in"><div class="card" style="margin:12px 14px;" id="ledger-rows"></div></div>
+  </div>
+
+  <!-- ══ NOTIFICATIONS ══ -->
+  <div class="screen" id="screen-notifications">
+    <div class="top-bar">
+      <button class="back-btn" onclick="goBack()">←</button>
+      <div class="tb-titles"><div class="tb-title">Notifications / सूचनाएं</div><div class="tb-sub">WhatsApp &nbsp;•&nbsp; SMS &nbsp;•&nbsp; IVRS</div></div>
+    </div>
+    <div style="flex:1;overflow-y:auto;" class="fade-in">
+      <div class="card" style="margin:14px 14px 0;">
+        <div class="notif-row"><div class="notif-ico">💰</div><div><div class="notif-title">DBT Credited / राशि जमा</div><div class="notif-body">₹1,500 Palanhaar Yojana से आपके खाते ****4521 में जमा।</div><div><span class="notif-ch">📡 WhatsApp</span><div class="notif-time">आज, 9:15 AM</div></div></div></div>
+        <div class="notif-row"><div class="notif-ico">⭐</div><div><div class="notif-title">नई योजना पात्र</div><div class="notif-body">Balika Protsahan Puraskar Yojna — OTP Consent दें।</div><div><span class="notif-ch">📡 SMS</span><div class="notif-time">कल, 3:00 PM</div></div></div></div>
+        <div class="notif-row"><div class="notif-ico">📄</div><div><div class="notif-title">Document Ready</div><div class="notif-body">Domicile Certificate डिजिटल हस्ताक्षरित। Download करें।</div><div><span class="notif-ch">📡 IVRS</span><div class="notif-time">08 Apr 2026</div></div></div></div>
+        <div class="notif-row"><div class="notif-ico">⚠️</div><div><div class="notif-title">Pending Documents</div><div class="notif-body">Gargi Puraskar Applications — प्रमाण पत्र School Education Department को जमा करें।</div><div><span class="notif-ch">📡 SMS</span><div class="notif-time">07 Apr 2026</div></div></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ USER PROFILE (replaces Submit Info) ══ -->
+  <div class="screen" id="screen-user-profile">
+    <div class="top-bar">
+      <button class="back-btn" onclick="goBack()">←</button>
+      <div class="tb-titles"><div class="tb-title">User Profile / प्रोफ़ाइल</div><div class="tb-sub">360° View &amp; Income Summary</div></div>
+    </div>
+    <div style="flex:1;overflow-y:auto;display:flex;flex-direction:column;" class="fade-in">
+      <!-- Profile Hero -->
+      <div class="profile-hero">
+        <div class="profile-avatar">👩</div>
+        <div class="profile-name">Sunita Devi</div>
+        <div class="profile-jaid">🪪 JA: 9988-7766-5544</div>
+        <div style="display:flex;gap:8px;margin-top:6px;">
+          <span class="badge badge-active">OBC</span>
+          <span class="badge" style="background:rgba(255,179,0,.2);color:var(--gold);">Phulera, Jaipur Rural</span>
+        </div>
+      </div>
+
+      <!-- Tabs -->
+      <div class="profile-tabs" id="profile-tab-bar">
+        <div class="ptab active" onclick="switchProfileTab('profile')">Profile</div>
+        <div class="ptab" onclick="switchProfileTab('360')">360° View</div>
+      </div>
+
+      <div style="flex:1;overflow-y:auto;padding:14px;">
+
+        <!-- PROFILE TAB -->
+        <div class="profile-panel active" id="ptab-profile">
+          <div class="section-hd">Personal Details</div>
+          <div class="detail-section">
+            <div class="detail-row"><div><div class="detail-key">Full Name</div><div class="detail-key-hi">पूरा नाम</div></div><div class="detail-val">Sunita Devi</div></div>
+            <div class="detail-row"><div><div class="detail-key">Date of Birth</div><div class="detail-key-hi">जन्म तिथि</div></div><div class="detail-val">12 Jun 1992</div></div>
+            <div class="detail-row"><div><div class="detail-key">Gender</div></div><div class="detail-val">Female / महिला</div></div>
+            <div class="detail-row"><div><div class="detail-key">Mobile</div></div><div class="detail-val">+91 98765 43210</div></div>
+            <div class="detail-row"><div><div class="detail-key">Category</div><div class="detail-key-hi">वर्ग</div></div><div class="detail-val">OBC</div></div>
+            <div class="detail-row"><div><div class="detail-key">Address</div><div class="detail-key-hi">पता</div></div><div class="detail-val">Ward 5, Phulera, Jaipur Rural</div></div>
+            <div class="detail-row"><div><div class="detail-key">District</div></div><div class="detail-val">Jaipur</div></div>
+            <div class="detail-row"><div><div class="detail-key">Bank Account</div></div><div class="detail-val">SBI ****4521</div></div>
+          </div>
+          <div class="section-hd" style="margin-top:4px;">Linked IDs</div>
+          <div class="detail-section">
+            <div class="detail-row"><div><div class="detail-key">Jan Aadhaar</div></div><div class="detail-val">9988-7766-5544</div></div>
+            <div class="detail-row"><div><div class="detail-key">Aadhaar</div></div><div class="detail-val">XXXX-XXXX-5432</div></div>
+            <div class="detail-row"><div><div class="detail-key">Raj SSO ID</div></div><div class="detail-val">sunita.devi@rajsso</div></div>
+          </div>
+        </div>
+
+        <!-- 360° VIEW TAB -->
+        <div class="profile-panel" id="ptab-360">
+          <div class="section-hd">Citizen 360° Profile</div>
+          <div class="info-box" style="margin-bottom:12px;">📊 आपका समग्र लाभ प्रोफ़ाइल — Jan Aadhaar के आधार पर संकलित।</div>
+          <div class="detail-section">
+            <div class="detail-row"><div><div class="detail-key">Schemes Active</div></div><div class="detail-val" style="color:var(--green);font-size:16px;font-weight:800;">4</div></div>
+            <div class="detail-row"><div><div class="detail-key">Total Benefits Availed</div></div><div class="detail-val" style="color:var(--navy);font-size:16px;font-weight:800;">₹68,500</div></div>
+            <div class="detail-row"><div><div class="detail-key">Eligible (Not Applied)</div></div><div class="detail-val" style="color:var(--saffron);font-weight:800;">3 Schemes</div></div>
+            <div class="detail-row"><div><div class="detail-key">Opted Out</div></div><div class="detail-val">1 Scheme</div></div>
+            <div class="detail-row"><div><div class="detail-key">Documents Verified</div></div><div class="detail-val">5 / 7 Docs</div></div>
+            <div class="detail-row"><div><div class="detail-key">Pending Documents</div></div><div class="detail-val" style="color:var(--red);">2 Pending</div></div>
+            <div class="detail-row"><div><div class="detail-key">Last Activity</div></div><div class="detail-val">01 Apr 2026</div></div>
+          </div>
+          <div class="section-hd" style="margin-top:4px;">Scheme-wise Benefits</div>
+          <div class="detail-section">
+            <div class="bar-row"><div class="bar-label"><span class="bar-label-name">Lado Protsahan Yojna</span><span class="bar-label-val">₹2,00,000</span></div><div class="bar-track"><div class="bar-fill" style="width:100%;background:linear-gradient(90deg,var(--navy),var(--navy-lt));"></div></div></div>
+            <div class="bar-row"><div class="bar-label"><span class="bar-label-name">Janani Suraksha Yojana</span><span class="bar-label-val">₹1,400</span></div><div class="bar-track"><div class="bar-fill" style="width:85%;background:linear-gradient(90deg,var(--saffron),var(--gold));"></div></div></div>
+            <div class="bar-row"><div class="bar-label"><span class="bar-label-name">Palanhaar Yojana</span><span class="bar-label-val">₹18,000</span></div><div class="bar-track"><div class="bar-fill" style="width:40%;background:linear-gradient(90deg,var(--green),#4CAF50);"></div></div></div>
+            <div class="bar-row"><div class="bar-label"><span class="bar-label-name">Gargi Puraskar Applications</span><span class="bar-label-val">₹5,000</span></div><div class="bar-track"><div class="bar-fill" style="width:20%;background:linear-gradient(90deg,#7B1FA2,#CE93D8);"></div></div></div>
+          </div>
+
+          <!-- Income & Expenditure Section -->
+          <div class="section-hd" style="margin-top:4px;">Income &amp; Expenditure / आय एवं व्यय</div>
+          <div class="detail-section">
+            <div class="detail-row"><div><div class="detail-key">Annual Household Income</div><div class="detail-key-hi">वार्षिक पारिवारिक आय</div></div><div class="detail-val" style="color:var(--green);font-weight:800;">₹1,44,000</div></div>
+            <div class="detail-row"><div><div class="detail-key">Income Source</div><div class="detail-key-hi">आय स्रोत</div></div><div class="detail-val">Agriculture &amp; Labour</div></div>
+            <div class="detail-row"><div><div class="detail-key">BPL Status</div><div class="detail-key-hi">BPL स्थिति</div></div><div class="detail-val"><span class="badge badge-active">BPL Listed</span></div></div>
+          </div>
+          <div class="detail-section" style="margin-top:0;">
+            <div style="font-size:10px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.7px;padding:8px 14px 4px;">Monthly Expenditure Breakdown</div>
+            <div class="bar-row"><div class="bar-label"><span class="bar-label-name">Food &amp; Ration</span><span class="bar-label-val">₹3,200</span></div><div class="bar-track"><div class="bar-fill" style="width:90%;background:linear-gradient(90deg,var(--green),#4CAF50);"></div></div></div>
+            <div class="bar-row"><div class="bar-label"><span class="bar-label-name">Education</span><span class="bar-label-val">₹1,500</span></div><div class="bar-track"><div class="bar-fill" style="width:42%;background:linear-gradient(90deg,var(--navy),var(--navy-lt));"></div></div></div>
+            <div class="bar-row"><div class="bar-label"><span class="bar-label-name">Health</span><span class="bar-label-val">₹800</span></div><div class="bar-track"><div class="bar-fill" style="width:22%;background:linear-gradient(90deg,var(--red),#EF5350);"></div></div></div>
+            <div class="bar-row"><div class="bar-label"><span class="bar-label-name">Other Utilities</span><span class="bar-label-val">₹500</span></div><div class="bar-track"><div class="bar-fill" style="width:14%;background:linear-gradient(90deg,#7B1FA2,#CE93D8);"></div></div></div>
+          </div>
+          <div style="background:var(--white);border:1px solid var(--border);border-radius:12px;padding:12px;margin-top:8px;box-shadow:var(--shadow);">
+            <div style="font-size:11px;font-weight:700;color:var(--text);margin-bottom:8px;">📊 Income vs. Benefits Summary</div>
+            <div style="display:flex;flex-direction:column;gap:6px;">
+              <div style="display:flex;justify-content:space-between;font-size:11px;"><span style="color:var(--muted);">Total Annual Income</span><span style="font-weight:700;color:var(--green);">₹1,44,000</span></div>
+              <div style="display:flex;justify-content:space-between;font-size:11px;"><span style="color:var(--muted);">Total DBT Benefits 2026</span><span style="font-weight:700;color:var(--navy);">₹68,500</span></div>
+              <div style="display:flex;justify-content:space-between;font-size:11px;"><span style="color:var(--muted);">Benefits as % of Income</span><span style="font-weight:700;color:var(--saffron);">47.6%</span></div>
+              <div style="display:flex;justify-content:space-between;font-size:11px;"><span style="color:var(--muted);">Annual Expenditure (Est.)</span><span style="font-weight:700;">₹72,000</span></div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ OPT-OUT (OTP-based) ══ -->
+  <div class="screen" id="screen-optout">
+    <div class="top-bar">
+      <button class="back-btn" onclick="goBack()">←</button>
+      <div class="tb-titles"><div class="tb-title">Opt-out / बाहर जाएं</div><div class="tb-sub">OTP Verified Withdrawal</div></div>
+    </div>
+    <div style="flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:12px;" class="fade-in">
+      <div class="warn-box">⚠️ <strong>चेतावनी:</strong> Opt-out OTP से सत्यापित है। Opt-out करने पर भविष्य का लाभ बंद हो जाएगा। बाद में नई OTP Consent से पुनः आवेदन किया जा सकता है।</div>
+
+      <div class="scheme-card">
+        <div class="scheme-meta"><div><div class="scheme-name">Lado Protsahan Yojna</div><div class="scheme-name-hi">लाडो प्रोत्साहन योजना</div></div><div class="scheme-amount">₹2,00,000</div></div>
+        <div style="padding:8px 14px;"><button class="btn" style="background:var(--red-lt);color:var(--red);border:1.5px solid #FFCDD2;font-size:12px;padding:9px;" onclick="showOptOutOTP('Lado Protsahan Yojna')">🔐 OTP Opt-out करें</button></div>
+      </div>
+      <div class="scheme-card">
+        <div class="scheme-meta"><div><div class="scheme-name">Palanhaar Yojana</div><div class="scheme-name-hi">पालनहार योजना</div></div><div class="scheme-amount">₹1,500/mo</div></div>
+        <div style="padding:8px 14px;"><button class="btn" style="background:var(--red-lt);color:var(--red);border:1.5px solid #FFCDD2;font-size:12px;padding:9px;" onclick="showOptOutOTP('Palanhaar Yojana')">🔐 OTP Opt-out करें</button></div>
+      </div>
+      <div class="scheme-card">
+        <div class="scheme-meta"><div><div class="scheme-name">Janani Suraksha Yojana</div><div class="scheme-name-hi">जननी सुरक्षा योजना</div></div><div class="scheme-amount">₹1,400</div></div>
+        <div style="padding:8px 14px;"><button class="btn" style="background:var(--red-lt);color:var(--red);border:1.5px solid #FFCDD2;font-size:12px;padding:9px;" onclick="showOptOutOTP('Janani Suraksha Yojana')">🔐 OTP Opt-out करें</button></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Opt-Out OTP Modal -->
+  <div id="optout-otp-modal" style="display:none;position:absolute;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.6);z-index:200;align-items:flex-end;justify-content:center;flex-direction:column;">
+    <div style="background:var(--white);border-radius:20px 20px 0 0;padding:20px;width:100%;">
+      <div style="font-size:15px;font-weight:800;color:var(--red);margin-bottom:2px;">🚫 Opt-out सत्यापन</div>
+      <div id="optout-scheme-name" style="font-size:11px;color:var(--text);font-weight:700;margin-bottom:4px;"></div>
+      <div style="font-size:11px;color:var(--muted);margin-bottom:14px;line-height:1.5;">+91 98765 ***10 पर OTP भेजा गया। Opt-out की पुष्टि के लिए OTP दर्ज करें।</div>
+      <div style="background:var(--red-lt);border-left:3px solid var(--red);border-radius:6px;padding:8px 10px;font-size:10px;color:var(--red);margin-bottom:14px;">⚠️ यह क्रिया अपरिवर्तनीय है। Opt-out के बाद भविष्य के किस्त बंद हो जाएंगे।</div>
+      <div class="otp-wrap" style="margin:0 0 14px;">
+        <input class="otp-box" style="width:40px;height:48px;font-size:18px;" maxlength="1"/>
+        <input class="otp-box" style="width:40px;height:48px;font-size:18px;" maxlength="1"/>
+        <input class="otp-box" style="width:40px;height:48px;font-size:18px;" maxlength="1"/>
+        <input class="otp-box" style="width:40px;height:48px;font-size:18px;" maxlength="1"/>
+        <input class="otp-box" style="width:40px;height:48px;font-size:18px;" maxlength="1"/>
+        <input class="otp-box" style="width:40px;height:48px;font-size:18px;" maxlength="1"/>
+      </div>
+      <div style="display:flex;gap:8px;">
+        <button class="btn" style="flex:1;background:var(--red);color:white;font-size:12px;" onclick="closeOptOutOTP(true)">✅ Opt-out Confirm करें</button>
+        <button class="btn" style="flex:1;background:var(--bg);color:var(--muted);border:1px solid var(--border);font-size:12px;" onclick="closeOptOutOTP(false)">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Opt-Out Success Toast -->
+  <div id="optout-toast" style="display:none;position:absolute;bottom:100px;left:14px;right:14px;background:var(--red);color:white;border-radius:10px;padding:12px 14px;font-size:12px;font-weight:700;z-index:300;text-align:center;box-shadow:0 4px 16px rgba(0,0,0,.2);">
+    🚫 Opt-out सफलतापूर्वक दर्ज किया गया।
+  </div>
+
+  <!-- ══ DEPT DASHBOARD (UPDATED: drill-down reports, no clarification/review) ══ -->
+  <div class="screen" id="screen-dashboard">
+    <div class="top-bar dept-mode">
+      <button class="back-btn" onclick="goBack()">←</button>
+      <div class="tb-titles"><div class="tb-title">Department Dashboard</div><div class="tb-sub">विभाग डैशबोर्ड &nbsp;•&nbsp; Reports &amp; Analytics</div></div>
+      <div class="tb-badge" style="background:#CE93D8;color:#4A148C;">4</div>
+    </div>
+    <div class="dept-hero">
+      <div class="dept-stat"><div class="dept-stat-ico">📋</div><div class="dept-stat-val">47</div><div class="dept-stat-lab">Total Applications</div></div>
+      <div class="dept-stat"><div class="dept-stat-ico">✅</div><div class="dept-stat-val">28</div><div class="dept-stat-lab">Approved</div></div>
+      <div class="dept-stat"><div class="dept-stat-ico">⏳</div><div class="dept-stat-val">12</div><div class="dept-stat-lab">Pending Action</div></div>
+      <div class="dept-stat"><div class="dept-stat-ico">💰</div><div class="dept-stat-val">₹4.2Cr</div><div class="dept-stat-lab">Total Disbursed</div></div>
+    </div>
+
+    <!-- Report Filters -->
+    <div class="report-filter">
+      <div class="rf-chip on" onclick="filterReport(this)">All Schemes</div>
+      <div class="rf-chip" onclick="filterReport(this)">Lado Protsahan</div>
+      <div class="rf-chip" onclick="filterReport(this)">Janani Suraksha</div>
+      <div class="rf-chip" onclick="filterReport(this)">Palanhaar</div>
+      <div class="rf-chip" onclick="filterReport(this)">Gargi Puraskar</div>
+    </div>
+
+    <div style="flex:1;overflow-y:auto;padding:14px;" class="fade-in">
+
+      <!-- Direct link to Full Reports -->
+      <div class="info-box" style="margin-bottom:14px;">📊 विभाग के सभी आवेदनों एवं DBT रिपोर्ट की विस्तृत जानकारी के लिए Full Report देखें।</div>
+      <button class="btn btn-sm btn-sm-purple" style="width:100%;padding:13px;font-size:13px;background:#4A148C;color:white;border-radius:10px;margin-bottom:14px;" onclick="goScreen('dept-reports',true)">📊 Full Reports देखें →</button>
+
+    </div>
+  </div>
+
+  <!-- ══ DEPT APP DETAIL (replaces clarification+review) ══ -->
+  <div class="screen" id="screen-dept-app-detail">
+    <div class="top-bar dept-mode">
+      <button class="back-btn" onclick="goBack()">←</button>
+      <div class="tb-titles"><div class="tb-title">Application Detail</div><div class="tb-sub">JA-2024-1234 &nbsp;•&nbsp; Sunita Devi</div></div>
+    </div>
+    <div style="flex:1;overflow-y:auto;" class="fade-in">
+      <div style="background:linear-gradient(90deg,#4A148C,#6A1B9A);border-bottom:2px solid #CE93D8;padding:12px 14px;display:flex;align-items:center;gap:12px;flex-shrink:0;">
+        <div style="width:40px;height:40px;background:rgba(255,255,255,.15);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;">👤</div>
+        <div style="flex:1;">
+          <div style="color:white;font-size:13px;font-weight:700;">Sunita Devi</div>
+          <div style="color:rgba(255,255,255,.6);font-size:10px;">JA-2024-1234 &nbsp;•&nbsp; Lado Protsahan Yojna</div>
+        </div>
+        <span class="badge badge-high">HIGH</span>
+      </div>
+      <div style="padding:14px;display:flex;flex-direction:column;gap:12px;">
+        <div class="section-hd" style="border-bottom-color:#7B1FA2;">आवेदक विवरण / Applicant Details</div>
+        <div class="detail-section">
+          <div class="detail-row"><div><div class="detail-key">Full Name</div><div class="detail-key-hi">पूरा नाम</div></div><div class="detail-val">Sunita Devi</div></div>
+          <div class="detail-row"><div><div class="detail-key">Jan Aadhaar</div></div><div class="detail-val">JA-2024-1234</div></div>
+          <div class="detail-row"><div><div class="detail-key">Address</div><div class="detail-key-hi">पता</div></div><div class="detail-val">Ward 5, Phulera, Jaipur Rural</div></div>
+          <div class="detail-row"><div><div class="detail-key">Mobile</div></div><div class="detail-val">+91 98765 43210</div></div>
+          <div class="detail-row"><div><div class="detail-key">Category</div><div class="detail-key-hi">वर्ग</div></div><div class="detail-val">OBC</div></div>
+          <div class="detail-row"><div><div class="detail-key">Application Stage</div></div><div class="detail-val"><span class="badge badge-pending">Docs Verification</span></div></div>
+        </div>
+        <div class="section-hd" style="border-bottom-color:#7B1FA2;">Document Checklist</div>
+        <div class="detail-section">
+          <div class="detail-row"><div class="detail-key">📄 Jan Aadhaar Card</div><div><span class="badge badge-active">✓ Verified</span></div></div>
+          <div class="detail-row"><div class="detail-key">🏛 Domicile Certificate</div><div><span class="badge badge-active">✓ Verified</span></div></div>
+          <div class="detail-row"><div class="detail-key">🏦 Bank Passbook</div><div><span class="badge badge-active">✓ Verified</span></div></div>
+          <div class="detail-row"><div class="detail-key">👶 Birth Certificate</div><div><span class="badge badge-pending">⏳ Pending</span></div></div>
+          <div class="detail-row"><div class="detail-key">🏥 ANC Card</div><div><span class="badge badge-pending">⏳ Pending</span></div></div>
+        </div>
+        <div class="section-hd" style="border-bottom-color:#7B1FA2;">Activity Log / गतिविधि लॉग</div>
+        <div class="detail-section">
+          <div class="timeline-item"><div class="tl-dot tl-dot-green"></div><div><div class="tl-title">Application Submitted</div><div class="tl-date">01 Apr 2026, 10:22 AM</div><div class="tl-desc">Citizen submitted via SMART portal.</div></div></div>
+          <div class="timeline-item"><div class="tl-dot tl-dot-green"></div><div><div class="tl-title">Jan Aadhaar Verified</div><div class="tl-date">01 Apr 2026, 11:00 AM</div><div class="tl-desc">Automated verification via Jan Aadhaar database.</div></div></div>
+          <div class="timeline-item"><div class="tl-dot tl-dot-orange"></div><div><div class="tl-title">Docs Pending</div><div class="tl-date">05 Apr 2026, 11:30 AM</div><div class="tl-desc">Birth certificate and ANC card awaited.</div></div></div>
+          <div class="timeline-item"><div class="tl-dot tl-dot-grey"></div><div><div class="tl-title">Pending Final Review</div><div class="tl-date">Awaiting</div><div class="tl-desc">Awaiting documents for final approval.</div></div></div>
+        </div>
+        <div style="background:var(--white);border:1px solid var(--border);border-radius:12px;padding:14px;box-shadow:var(--shadow);">
+          <div style="font-size:11px;font-weight:700;color:var(--text);margin-bottom:10px;text-transform:uppercase;letter-spacing:.8px;">अंतिम निर्णय / Final Decision</div>
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            <button class="btn" style="background:var(--green);color:white;font-size:13px;">✅ अनुमोदित करें / Approve Application</button>
+            <button class="btn" style="background:var(--red-lt);color:var(--red);border:1.5px solid #FFCDD2;font-size:13px;">❌ अस्वीकार करें / Reject Application</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ DEPT REPORTS (Drill-down) ══ -->
+  <div class="screen" id="screen-dept-reports">
+    <div class="top-bar dept-mode">
+      <button class="back-btn" onclick="goBack()">←</button>
+      <div class="tb-titles"><div class="tb-title">Scheme Reports / रिपोर्ट</div><div class="tb-sub">Drill-down Analytics &amp; Download</div></div>
+    </div>
+
+    <div class="report-filter">
+      <div class="rf-chip on" onclick="filterReport(this)">All</div>
+      <div class="rf-chip" onclick="filterReport(this)">Lado Protsahan</div>
+      <div class="rf-chip" onclick="filterReport(this)">Janani Suraksha</div>
+      <div class="rf-chip" onclick="filterReport(this)">Palanhaar</div>
+      <div class="rf-chip" onclick="filterReport(this)">Gargi Puraskar</div>
+      <div class="rf-chip" onclick="filterReport(this)">Apr 2026</div>
+    </div>
+
+    <div style="flex:1;overflow-y:auto;padding:14px;" class="fade-in">
+
+      <!-- Download buttons -->
+      <div style="display:flex;gap:8px;margin-bottom:14px;">
+        <button class="download-btn" style="flex:1;">⬇ Download PDF</button>
+        <button class="download-btn" style="flex:1;background:#1B5E20;">⬇ Download Excel</button>
+      </div>
+
+      <!-- Overview Card -->
+      <div class="report-card">
+        <div class="report-hd"><div class="report-hd-title">📊 Overall Scheme Summary</div><div class="report-hd-sub">All Depts &nbsp;•&nbsp; Apr 2026</div></div>
+        <div class="report-row"><div class="report-label">Total Applications</div><div class="report-val">47</div></div>
+        <div class="report-row"><div class="report-label">Approved</div><div class="report-val" style="color:var(--green);">28</div></div>
+        <div class="report-row"><div class="report-label">Pending</div><div class="report-val" style="color:#E65100;">12</div></div>
+        <div class="report-row"><div class="report-label">Rejected</div><div class="report-val" style="color:var(--red);">7</div></div>
+        <div class="report-row"><div class="report-label">Total Disbursed</div><div class="report-val" style="color:var(--navy);">₹4.2 Cr</div></div>
+        <div class="report-row"><div class="report-label">Avg. Processing Time</div><div class="report-val">2.4 Days</div></div>
+      </div>
+
+      <!-- Scheme-wise Drill Down -->
+      <div class="report-card">
+        <div class="report-hd"><div class="report-hd-title">📋 Scheme-wise Applications</div><div class="report-hd-sub">Drill-down by Scheme</div></div>
+        <div class="bar-row"><div class="bar-label"><span class="bar-label-name">Lado Protsahan Yojna</span><span class="bar-label-val">18 Apps</span></div><div class="bar-track"><div class="bar-fill" style="width:100%;background:linear-gradient(90deg,#4A148C,#9C27B0);"></div></div></div>
+        <div class="bar-row"><div class="bar-label"><span class="bar-label-name">Janani Suraksha Yojana</span><span class="bar-label-val">12 Apps</span></div><div class="bar-track"><div class="bar-fill" style="width:67%;background:linear-gradient(90deg,var(--navy),var(--navy-lt));"></div></div></div>
+        <div class="bar-row"><div class="bar-label"><span class="bar-label-name">Palanhaar Yojana</span><span class="bar-label-val">9 Apps</span></div><div class="bar-track"><div class="bar-fill" style="width:50%;background:linear-gradient(90deg,var(--green),#4CAF50);"></div></div></div>
+        <div class="bar-row"><div class="bar-label"><span class="bar-label-name">Gargi Puraskar Applications</span><span class="bar-label-val">8 Apps</span></div><div class="bar-track"><div class="bar-fill" style="width:44%;background:linear-gradient(90deg,var(--saffron),var(--gold));"></div></div></div>
+      </div>
+
+      <!-- Citizen-wise Applications Drilldown -->
+      <div class="report-card">
+        <div class="report-hd"><div class="report-hd-title">👤 Citizen Applications Report</div><div class="report-hd-sub">All Citizens &nbsp;•&nbsp; Apr 2026</div></div>
+        <div class="report-row"><div class="report-label">Sunita Devi (JA-2024-1234)</div><div><span class="badge badge-pending">Pending</span></div></div>
+        <div class="report-row"><div class="report-label">Ramesh Kumar (JA-2024-5678)</div><div><span class="badge badge-active">Approved</span></div></div>
+        <div class="report-row"><div class="report-label">Priya Sharma (JA-2024-9012)</div><div><span class="badge badge-active">Approved</span></div></div>
+        <div class="report-row"><div class="report-label">Lakshmi Bai (JA-2024-3456)</div><div><span class="badge badge-pending">Pending</span></div></div>
+        <div class="report-row"><div class="report-label">Rajesh Singh (JA-2024-7890)</div><div><span class="badge badge-high">Rejected</span></div></div>
+        <div style="padding:10px 14px;">
+          <button class="download-btn" style="width:100%;justify-content:center;">⬇ Download Citizens Report</button>
+        </div>
+      </div>
+
+      <!-- DBT Disbursement Report -->
+      <div class="report-card">
+        <div class="report-hd"><div class="report-hd-title">💰 DBT Disbursement Report</div><div class="report-hd-sub">Month-wise &nbsp;•&nbsp; 2026</div></div>
+        <div class="bar-row"><div class="bar-label"><span class="bar-label-name">January</span><span class="bar-label-val">₹42L</span></div><div class="bar-track"><div class="bar-fill" style="width:55%;background:linear-gradient(90deg,var(--green),#4CAF50);"></div></div></div>
+        <div class="bar-row"><div class="bar-label"><span class="bar-label-name">February</span><span class="bar-label-val">₹58L</span></div><div class="bar-track"><div class="bar-fill" style="width:76%;background:linear-gradient(90deg,var(--green),#4CAF50);"></div></div></div>
+        <div class="bar-row"><div class="bar-label"><span class="bar-label-name">March</span><span class="bar-label-val">₹76L</span></div><div class="bar-track"><div class="bar-fill" style="width:100%;background:linear-gradient(90deg,var(--green),#4CAF50);"></div></div></div>
+        <div class="bar-row"><div class="bar-label"><span class="bar-label-name">April (to date)</span><span class="bar-label-val">₹44L</span></div><div class="bar-track"><div class="bar-fill" style="width:58%;background:linear-gradient(90deg,var(--saffron),var(--gold));"></div></div></div>
+        <div style="padding:10px 14px;">
+          <button class="download-btn" style="width:100%;justify-content:center;">⬇ Download DBT Report</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ══ BOTTOM NAV ══ -->
+  <div class="bottom-nav" id="bottom-nav" style="display:none;">
+    <div class="nav-item active" id="nav-home" onclick="setTab('home');goScreen('home',true)"><div class="nav-ico">🏠</div><div class="nav-lab">Home</div></div>
+    <div class="nav-item" id="nav-schemes" onclick="setTab('schemes');goScreen('schemes',true)"><div class="nav-ico">📋</div><div class="nav-lab">Schemes</div></div>
+    <div class="nav-item" id="nav-dbt" onclick="setTab('dbt');goScreen('dbt',true)"><div class="nav-ico">💰</div><div class="nav-lab">DBT</div></div>
+    <div class="nav-item" id="nav-docs" onclick="setTab('docs');goScreen('documents',true)"><div class="nav-ico">📄</div><div class="nav-lab">Docs</div></div>
+    <div class="nav-item" id="nav-notif" onclick="setTab('notif');goScreen('notifications',true)"><div class="nav-ico">🔔</div><div class="nav-lab">Alerts</div></div>
+  </div>
+
+</div><!-- end .phone -->
+
+<div style="color:rgba(255,255,255,.3);font-size:9px;letter-spacing:1px;text-transform:uppercase;margin-top:16px;text-align:center;line-height:1.8;">
+  Tap tiles, buttons &amp; nav bar to explore all screens<br/>
+  Citizen: Home → My Schemes → Track &nbsp;•&nbsp; Eligible → OTP Consent &nbsp;•&nbsp; Profile → 360° &amp; Income &nbsp;•&nbsp; Opt-out → OTP<br/>
+  Department: Dashboard → Full Reports → Download
+</div>
+
+<script>
+const LEDGER={2026:{Jan:1500,Feb:26500,Mar:41500,Apr:1500},2025:{Jan:1500,Feb:1500,Mar:27000,Apr:1500,May:1500,Jun:1500,Jul:1500,Aug:1500,Sep:1500,Oct:1500,Nov:28000,Dec:26500}};
+let navHistory=[];
+const NAV_SCREENS=["home","schemes","dbt","documents","notifications"];
+
+function goScreen(id,push){
+  const cur=document.querySelector(".screen.active");
+  if(push&&cur) navHistory.push(cur.id.replace("screen-",""));
+  document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));
+  const t=document.getElementById("screen-"+id);
+  if(t){t.classList.remove("fade-in");void t.offsetWidth;t.classList.add("active","fade-in");}
+  const sb=document.getElementById("status-bar");
+  const bn=document.getElementById("bottom-nav");
+  if(id==="splash"){sb.style.display="none";bn.style.display="none";}
+  else{sb.style.display="flex";bn.style.display=NAV_SCREENS.includes(id)?"flex":"none";}
+}
+
+function goBack(){
+  if(navHistory.length>0){
+    const prev=navHistory.pop();
+    goScreen(prev,false);
+    const tabMap={home:"home",schemes:"schemes",dbt:"dbt",documents:"docs",notifications:"notif"};
+    if(tabMap[prev]) setTab(tabMap[prev]);
+  } else {goScreen("home",false);setTab("home");}
+}
+
+function setTab(tab){
+  document.querySelectorAll(".nav-item").forEach(n=>n.classList.remove("active"));
+  const map={home:"nav-home",schemes:"nav-schemes",dbt:"nav-dbt",docs:"nav-docs",notif:"nav-notif"};
+  const el=document.getElementById(map[tab]);
+  if(el) el.classList.add("active");
+}
+
+function otpNext(el,idx){
+  const boxes=document.querySelectorAll(".otp-box");
+  if(el.value&&idx<5) boxes[idx+1].focus();
+}
+
+function renderLedger(year){
+  const data=LEDGER[year];
+  const maxVal=Math.max(...Object.values(data));
+  const total=Object.values(data).reduce((a,b)=>a+b,0);
+  document.getElementById("ledger-year-label").textContent=year+" में कुल लाभ / Total Benefits "+year;
+  document.getElementById("ledger-total").textContent="₹"+total.toLocaleString("en-IN");
+  document.getElementById("ledger-rows").innerHTML=Object.entries(data).map(([m,v])=>`<div class="month-row"><div class="month-name">${m}</div><div class="month-track"><div class="month-fill" style="width:${(v/maxVal*100).toFixed(1)}%"></div></div><div class="month-amt">₹${v.toLocaleString("en-IN")}</div></div>`).join("");
+}
+
+function switchYear(year,el){
+  document.querySelectorAll(".year-tab").forEach(t=>t.classList.remove("on"));
+  el.classList.add("on");
+  renderLedger(year);
+}
+
+function switchProfileTab(tab){
+  document.querySelectorAll(".ptab").forEach(t=>t.classList.remove("active"));
+  document.querySelectorAll(".profile-panel").forEach(p=>p.classList.remove("active"));
+  document.getElementById("ptab-"+tab).classList.add("active");
+  const tabEls=document.querySelectorAll(".ptab");
+  const tabMap={"profile":0,"360":1};
+  if(tabMap[tab]!==undefined) tabEls[tabMap[tab]].classList.add("active");
+}
+
+function filterReport(el){
+  document.querySelectorAll(".rf-chip").forEach(c=>c.classList.remove("on"));
+  el.classList.add("on");
+}
+
+/* ── CONSENT OTP MODAL ── */
+function showConsentOTP(schemeName){
+  const modal=document.getElementById("consent-otp-modal");
+  document.getElementById("consent-scheme-name").textContent=schemeName;
+  modal.style.display="flex";
+}
+function closeConsentOTP(confirm){
+  document.getElementById("consent-otp-modal").style.display="none";
+  if(confirm){
+    const toast=document.getElementById("consent-toast");
+    toast.style.display="block";
+    setTimeout(()=>toast.style.display="none",2500);
+  }
+}
+
+/* ── OPT-OUT OTP MODAL ── */
+function showOptOutOTP(schemeName){
+  const modal=document.getElementById("optout-otp-modal");
+  document.getElementById("optout-scheme-name").textContent=schemeName;
+  modal.style.display="flex";
+}
+function closeOptOutOTP(confirm){
+  document.getElementById("optout-otp-modal").style.display="none";
+  if(confirm){
+    const toast=document.getElementById("optout-toast");
+    toast.style.display="block";
+    setTimeout(()=>toast.style.display="none",2500);
+  }
+}
+
+function openEligibleDetail(potentiallyEligible){
+  const wrap = document.getElementById("detail-otp-btn-wrap");
+  if(potentiallyEligible){
+    wrap.innerHTML = `
+      <div style="background:#FFF8E1;border:1px solid #FFD54F;border-radius:8px;padding:9px 12px;font-size:11px;color:#BF360C;line-height:1.6;margin-bottom:8px;">
+        ⚠️ <strong>OTP Consent उपलब्ध नहीं:</strong> सभी आवश्यक दस्तावेज़ जमा करने के बाद OTP Consent सक्रिय होगा।
+      </div>
+      <button class="btn" style="width:100%;background:var(--bg);color:var(--muted);border:1.5px solid var(--border);cursor:not-allowed;opacity:.6;font-size:13px;font-weight:700;" disabled>🔐 OTP Consent दें &amp; Apply</button>`;
+  } else {
+    wrap.innerHTML = `<button class="btn btn-navy" onclick="showConsentOTP('Balika Protsahan Puraskar Yojna')" style="margin-bottom:0;">🔐 OTP Consent दें &amp; Apply</button>`;
+  }
+  goScreen("scheme-eligible-detail", true);
+}
+
+renderLedger(2026);
+setTimeout(()=>goScreen("login",false),3000);
+</script>
+</body>
+</html>
